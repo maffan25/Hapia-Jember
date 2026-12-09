@@ -2,7 +2,7 @@
 (function () {
   "use strict";
   var SEL = ".btn,.nav a,.cal-nav,.ticker-item,.menu-btn,.link-btn,.day,.unit summary,.chip,.sp-card,.sp-back,.leader,.mbtn,.pd-card,.cf-b,.pn-b,.pf-x,.pf-nav button,.cn-orb";
-  var cur = null, t0 = 0, MIN = 110;
+  var cur = null, t0 = 0, MIN = 90;
   function down(e) {
     if (e.button > 0) return;
     var el = e.target.closest ? e.target.closest(SEL) : null;

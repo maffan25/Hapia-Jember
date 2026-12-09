@@ -1,0 +1,299 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow">
+<title>Buku Alumni</title>
+<script src="situs-data.js"></script>
+<script src="situs.js"></script>
+<script>SITUS_ADMIN("Buku Alumni")</script>
+<script src="alumni-data.js"></script>
+<style>
+:root{--ink:#0b2f1d;--gold:#f8d24a;--gold2:#fde9a0;--cream:#fffbef;--sand:#f6efd5;--line:#e6dbb4;--muted:#5f6b62;--green:#0d6e2f;--red:#c8161d;--r:16px;
+  --serif:Georgia,"Times New Roman",serif;--sans:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+*{box-sizing:border-box;margin:0}
+html{-webkit-text-size-adjust:100%}
+body{font:16px/1.55 var(--sans);background:var(--cream);color:var(--ink);padding:env(safe-area-inset-top) 0 calc(96px + env(safe-area-inset-bottom))}
+.wrap{max-width:960px;margin:0 auto;padding:0 20px}
+header{background:var(--ink);color:#f6f3df;padding:28px 0 26px}
+header h1{font:700 clamp(26px,5vw,36px)/1.15 var(--serif);color:#fff}
+header p{color:#d3e8d9;margin-top:6px;max-width:620px}
+.tag{display:inline-block;background:var(--gold);color:var(--ink);font-weight:700;font-size:12.5px;border-radius:999px;padding:3px 12px;margin-bottom:12px}
+.status{position:sticky;top:0;z-index:20;background:var(--sand);border-bottom:1px solid var(--line);padding:10px 0;font-size:14.5px}
+.status .wrap{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+.status b{font-weight:700}
+.dot{width:10px;height:10px;border-radius:50%;background:#a0b7a5;flex:none}
+.status.dirty .dot{background:var(--gold);box-shadow:0 0 0 4px rgba(248,210,74,.35)}
+.status.done .dot{background:var(--green)}
+.status .grow{flex:1}
+.btn{font:600 15px var(--sans);border:1.5px solid var(--ink);background:transparent;color:var(--ink);border-radius:999px;padding:9px 18px;cursor:pointer;transition:background .15s,transform .15s}
+.btn:hover{background:var(--sand)}.btn:active{transform:scale(.97)}
+.btn.gold{background:var(--gold);border-color:var(--gold)}.btn.gold:hover{background:#f3c92f}
+.btn.dark{background:var(--ink);color:#fff}.btn.dark:hover{background:#1b5a38}
+.btn.sm{padding:6px 14px;font-size:13.5px}
+.btn.red{border-color:var(--red);color:var(--red)}.btn.red:hover{background:#fde8e8}
+.btn.file{display:inline-block}
+.btn.file input{display:none}
+main{padding-top:22px}
+.card{background:#fff;border:1px solid var(--line);border-radius:var(--r);padding:20px 22px;margin-bottom:18px}
+.card h2{font:700 19px var(--serif);margin-bottom:4px}
+.card>p{color:var(--muted);font-size:14.5px;margin-bottom:14px}
+input,select,textarea{font:inherit;color:var(--ink);background:#fff;border:1.5px solid var(--line);border-radius:12px;padding:9px 12px;width:100%;min-width:0}
+input:focus,select:focus,textarea:focus{outline:0;border-color:var(--ink);box-shadow:0 0 0 4px rgba(248,210,74,.45)}
+textarea{min-height:120px;resize:vertical;font-size:14.5px}
+.addrow{display:grid;grid-template-columns:minmax(0,2fr) minmax(0,1.4fr) minmax(0,1fr) auto;gap:10px;align-items:center}
+.paste-foot{display:flex;gap:12px;align-items:center;flex-wrap:wrap;margin-top:10px}
+.paste-foot small{color:var(--muted);font-size:13px;flex:1;min-width:200px}
+.tools{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin:8px 0 12px}
+.tools input{flex:1;min-width:200px}
+.tools select{width:auto;min-width:160px;flex:none}
+.count{color:var(--muted);font-size:14px;margin-left:auto}
+.list{display:grid;gap:8px}
+.row{display:grid;grid-template-columns:minmax(0,2fr) minmax(0,1.4fr) minmax(0,1fr) 44px;gap:8px;align-items:center;background:#fff;border:1px solid var(--line);border-radius:14px;padding:8px}
+.row.bad{border-color:#e9a0a4;background:#fff7f7}
+.row input{padding:8px 11px;font-size:15px}
+.row input[data-f=angkatan]{font-variant-numeric:tabular-nums}
+.del{width:40px;height:40px;border-radius:50%;border:1.5px solid var(--line);background:#fff;color:var(--red);font-size:20px;line-height:1;cursor:pointer}
+.del:hover{background:#fde8e8;border-color:var(--red)}
+.empty{background:#fff;border:1.5px dashed var(--line);border-radius:var(--r);padding:34px 20px;text-align:center;color:var(--muted)}
+.hint{font-size:13.5px;color:var(--muted);margin-top:10px}
+.warn{background:#fff7d6;border:1px solid #ecd67a;border-radius:var(--r);padding:12px 16px;font-size:14px;margin:12px 0}
+.privacy{background:#fdeeee;border:1px solid #efb9bb;border-radius:var(--r);padding:12px 16px;font-size:14px;margin:12px 0;color:#6b1d20}
+.bar{display:flex;gap:10px;flex-wrap:wrap;margin:14px 0 6px;align-items:center}
+.toast{position:fixed;left:50%;bottom:calc(20px + env(safe-area-inset-bottom));transform:translate(-50%,20px);background:var(--ink);color:#fff;padding:12px 20px;border-radius:999px;font-size:14.5px;opacity:0;pointer-events:none;transition:opacity .25s,transform .25s;z-index:99;max-width:calc(100% - 32px)}
+.toast.on{opacity:1;transform:translate(-50%,0)}
+@media (max-width:760px){
+  .addrow{grid-template-columns:1fr 1fr}
+  .addrow button{grid-column:1/-1}
+  .row{grid-template-columns:minmax(0,1fr) 44px}
+  .row input[data-f=telepon],.row input[data-f=angkatan]{grid-column:1}
+  .row input[data-f=nama]{grid-column:1}
+  .row .del{grid-row:1/4;grid-column:2}
+}
+</style>
+</head>
+<body>
+<header>
+  <div class="wrap">
+    <span class="tag">Editor</span>
+    <h1>Buku Alumni</h1>
+    <p>Daftar nama, nomor telepon, dan angkatan. Perubahan disimpan sementara di peramban ini sampai kamu mengunduh <b>alumni-data.js</b>.</p>
+  </div>
+</header>
+
+<div class="status" id="status"><div class="wrap"><span class="dot"></span><span id="status-t"></span><span class="grow"></span><button class="btn gold" id="dl" type="button">Unduh alumni-data.js</button></div></div>
+
+<main class="wrap">
+  <div class="privacy" role="note"><b>Perhatian data pribadi.</b> Isi file <b>alumni-data.js</b> di GitHub Pages bisa dibaca siapa pun yang tahu alamatnya, termasuk nomor telepon. Pastikan alumni sudah setuju datanya ditampilkan di situs.</div>
+
+  <section class="card" aria-labelledby="t-add">
+    <h2 id="t-add">Tambah satu alumni</h2>
+    <p>Isi nama dan angkatan. Nomor telepon boleh dikosongkan dulu.</p>
+    <form id="addform" class="addrow" autocomplete="off">
+      <input id="n-nama" placeholder="Nama lengkap" aria-label="Nama lengkap" required>
+      <input id="n-tel" placeholder="Nomor telepon, misalnya 08123456789" aria-label="Nomor telepon" inputmode="tel">
+      <input id="n-ang" placeholder="Angkatan, misalnya 2015" aria-label="Angkatan" inputmode="numeric">
+      <button class="btn dark" type="submit">Tambah</button>
+    </form>
+  </section>
+
+  <section class="card" aria-labelledby="t-paste">
+    <h2 id="t-paste">Tempel dari Excel atau WhatsApp</h2>
+    <p>Satu baris untuk satu alumni. Pisahkan kolom dengan koma, titik koma, atau tab, dengan urutan <b>nama, telepon, angkatan</b>. Baris judul yang berawalan &quot;nama&quot; dilewati.</p>
+    <textarea id="paste" placeholder="Ahmad Fauzi, 081234567890, 2015&#10;Siti Aminah, 085711122233, 2015&#10;Budi Santoso, 081399988877, 2016"></textarea>
+    <div class="paste-foot">
+      <small id="paste-hint">Baris yang belum lengkap tetap masuk, lalu bisa dilengkapi di daftar di bawah.</small>
+      <button class="btn dark" id="paste-go" type="button">Masukkan ke daftar</button>
+    </div>
+  </section>
+
+  <section class="card" aria-labelledby="t-io">
+    <h2 id="t-io">Muat dan kosongkan</h2>
+    <p>Untuk melanjutkan mengedit data yang sudah ada, muat file <b>alumni-data.js</b> dari GitHub. Kalau mau mulai dari nol, pakai tombol kosongkan.</p>
+    <div class="bar">
+      <label class="btn file">Muat alumni-data.js<input type="file" id="load" accept=".js,text/javascript"></label>
+      <button class="btn" id="reset" type="button">Kembalikan ke versi situs</button>
+      <button class="btn red" id="clear" type="button">Kosongkan semua</button>
+    </div>
+  </section>
+
+  <div class="tools" role="search">
+    <input id="q" type="search" placeholder="Cari nama atau nomor telepon" aria-label="Cari alumni">
+    <select id="f-ang" aria-label="Saring angkatan"><option value="">Semua angkatan</option></select>
+    <span class="count" id="count"></span>
+  </div>
+
+  <div class="list" id="list" aria-live="polite"></div>
+</main>
+
+<div class="toast" id="toast" role="status"></div>
+
+<script>
+(function(){
+  var KEY = "hapia-alumni-draft";
+  var BASE = (window.ALUMNI || []).map(function(a){ return {nama: String(a.nama||""), telepon: String(a.telepon==null?"":a.telepon), angkatan: String(a.angkatan==null?"":a.angkatan)}; });
+  var rows = load(), downloaded = false, tT = 0;
+
+  function $(i){ return document.getElementById(i); }
+  function esc(t){ return String(t == null ? "" : t).replace(/[&<>"]/g, function(c){ return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]; }); }
+  function digits(t){ return String(t == null ? "" : t).replace(/\D/g, ""); }
+  function clean(a){ return {nama: String(a.nama||"").trim(), telepon: String(a.telepon==null?"":a.telepon).trim(), angkatan: String(a.angkatan==null?"":a.angkatan).trim()}; }
+  function load(){
+    try {
+      var d = JSON.parse(localStorage.getItem(KEY) || "null");
+      if (Array.isArray(d)) return d.map(clean);
+    } catch (e) {}
+    return BASE.map(clean);
+  }
+  function save(){ try { localStorage.setItem(KEY, JSON.stringify(rows)); } catch (e) {} }
+  function dirty(){ return JSON.stringify(rows) !== JSON.stringify(BASE); }
+  function bad(r){ return !r.nama || !r.angkatan || (r.telepon && digits(r.telepon).length < 8); }
+  function toast(t){ var el = $("toast"); el.textContent = t; el.classList.add("on"); clearTimeout(tT); tT = setTimeout(function(){ el.classList.remove("on"); }, 2600); }
+
+  function status(){
+    var n = rows.length, incomplete = rows.filter(bad).length, st = $("status");
+    st.className = "status" + (n || dirty() ? (downloaded ? " done" : " dirty") : "");
+    var msg = downloaded
+      ? "<b>File sudah diunduh.</b> Unggah alumni-data.js ke GitHub."
+      : (dirty() ? "<b>Ada perubahan</b> yang belum diunduh." : "Belum ada perubahan.");
+    $("status-t").innerHTML = n + " alumni. " + msg + (incomplete ? " <b>" + incomplete + " baris belum lengkap</b> (nama, angkatan, dan nomor yang valid)." : "");
+    $("dl").disabled = !n;
+  }
+  function touch(){ downloaded = false; save(); status(); }
+
+  function angkatanOptions(){
+    var sel = $("f-ang"), cur = sel.value, set = {};
+    rows.forEach(function(r){ if (r.angkatan) set[r.angkatan] = true; });
+    var ks = Object.keys(set).sort(function(a, b){ return (+b || 0) - (+a || 0) || a.localeCompare(b, "id"); });
+    sel.innerHTML = '<option value="">Semua angkatan</option>' + ks.map(function(k){ return '<option value="' + esc(k) + '">Angkatan ' + esc(k) + '</option>'; }).join("");
+    sel.value = ks.indexOf(cur) > -1 ? cur : "";
+  }
+
+  function view(){
+    var fa = $("f-ang").value, q = $("q").value.trim().toLowerCase(), idx = [];
+    rows.forEach(function(r, i){
+      if (fa && r.angkatan !== fa) return;
+      if (q && (r.nama + " " + r.telepon).toLowerCase().indexOf(q) < 0) return;
+      idx.push(i);
+    });
+    return idx;
+  }
+
+  function render(){
+    angkatanOptions();
+    var idx = view(), list = $("list");
+    $("count").textContent = idx.length === rows.length ? rows.length + " baris" : idx.length + " dari " + rows.length + " baris";
+    if (!rows.length){ list.innerHTML = '<div class="empty">Belum ada alumni. Tambahkan lewat kolom di atas, atau muat alumni-data.js dari GitHub.</div>'; status(); return; }
+    if (!idx.length){ list.innerHTML = '<div class="empty">Tidak ada baris yang cocok dengan saringan.</div>'; status(); return; }
+    list.innerHTML = idx.map(function(i){
+      var r = rows[i];
+      return '<div class="row' + (bad(r) ? " bad" : "") + '" data-i="' + i + '">' +
+        '<input data-f="nama" value="' + esc(r.nama) + '" placeholder="Nama" aria-label="Nama">' +
+        '<input data-f="telepon" value="' + esc(r.telepon) + '" placeholder="Telepon" inputmode="tel" aria-label="Telepon">' +
+        '<input data-f="angkatan" value="' + esc(r.angkatan) + '" placeholder="Angkatan" inputmode="numeric" aria-label="Angkatan">' +
+        '<button class="del" type="button" data-del="' + i + '" aria-label="Hapus ' + esc(r.nama) + '">&times;</button></div>';
+    }).join("");
+    status();
+  }
+
+  function addOne(r){ rows.push(clean(r)); }
+
+  $("addform").addEventListener("submit", function(e){
+    e.preventDefault();
+    var r = {nama: $("n-nama").value, telepon: $("n-tel").value, angkatan: $("n-ang").value};
+    if (!r.nama.trim() || !r.angkatan.trim()){ toast("Isi nama dan angkatan dulu."); return; }
+    addOne(r); touch(); render();
+    $("n-nama").value = ""; $("n-tel").value = ""; $("n-nama").focus();
+    toast("Alumni ditambahkan.");
+  });
+
+  $("paste-go").addEventListener("click", function(){
+    var lines = $("paste").value.split(/\r?\n/), added = 0;
+    lines.forEach(function(line){
+      if (!line.trim()) return;
+      var parts = line.split(/\t|,|;/).map(function(s){ return s.trim().replace(/^"|"$/g, ""); });
+      if (/^nama$/i.test(parts[0])) return;
+      if (!parts[0]) return;
+      addOne({nama: parts[0], telepon: parts[1] || "", angkatan: parts[2] || ""});
+      added++;
+    });
+    if (!added){ toast("Tidak ada baris yang bisa dibaca."); return; }
+    $("paste").value = "";
+    touch(); render();
+    toast(added + " alumni dimasukkan.");
+  });
+
+  $("list").addEventListener("input", function(e){
+    var f = e.target.getAttribute && e.target.getAttribute("data-f");
+    if (!f) return;
+    var i = +e.target.closest(".row").getAttribute("data-i");
+    rows[i][f] = e.target.value;
+    e.target.closest(".row").classList.toggle("bad", bad(rows[i]));
+    touch();
+  });
+
+  $("list").addEventListener("click", function(e){
+    var b = e.target.closest("[data-del]");
+    if (!b) return;
+    var i = +b.getAttribute("data-del");
+    if (!confirm("Hapus " + (rows[i].nama || "baris ini") + "?")) return;
+    rows.splice(i, 1); touch(); render();
+  });
+
+  $("q").addEventListener("input", render);
+  $("f-ang").addEventListener("change", render);
+
+  /* Pembaca file: ambil array JSON di dalam window.ALUMNI = [ ... ]; */
+  $("load").addEventListener("change", function(e){
+    var f = e.target.files && e.target.files[0]; if (!f) return;
+    var rd = new FileReader();
+    rd.onload = function(){
+      try {
+        var t = String(rd.result), a = t.indexOf("["), b = t.lastIndexOf("]");
+        var data = JSON.parse(t.slice(a, b + 1));
+        if (!Array.isArray(data)) throw new Error("bukan daftar");
+        rows = data.map(function(x){ return clean(x || {}); });
+        downloaded = false; save(); render();
+        toast(rows.length + " alumni dimuat dari file.");
+      } catch (err) { toast("File tidak bisa dibaca. Pastikan ini alumni-data.js."); }
+      e.target.value = "";
+    };
+    rd.readAsText(f);
+  });
+
+  $("reset").addEventListener("click", function(){
+    if (!confirm("Kembalikan ke data yang ada di situs? Perubahan di peramban ini akan hilang.")) return;
+    rows = BASE.map(clean); downloaded = false;
+    try { localStorage.removeItem(KEY); } catch (e) {}
+    render(); toast("Dikembalikan ke data situs.");
+  });
+
+  $("clear").addEventListener("click", function(){
+    if (!confirm("Kosongkan semua alumni? Ini belum tersimpan sampai kamu mengunduh file.")) return;
+    rows = []; touch(); render();
+  });
+
+  $("dl").addEventListener("click", function(){
+    var sorted = rows.filter(function(r){ return r.nama && r.angkatan; }).slice().sort(function(a, b){
+      var na = +a.angkatan, nb = +b.angkatan;
+      if (!isNaN(na) && !isNaN(nb) && na !== nb) return nb - na;
+      return a.angkatan.localeCompare(b.angkatan, "id") || a.nama.localeCompare(b.nama, "id");
+    });
+    var skipped = rows.length - sorted.length;
+    var out = "/* alumni-data.js: buku alumni " + (window.SITUS ? SITUS.nama : "HAPIA") + ".\n   Jangan diedit manual. Gunakan admin-alumni.html, lalu unduh file ini dan unggah ke GitHub.\n   Terakhir dibuat: " + new Date().toLocaleString("id-ID") + " */\nwindow.ALUMNI = " + JSON.stringify(sorted, null, 1) + ";\n";
+    var blob = new Blob([out], {type: "text/javascript"}), a = document.createElement("a");
+    a.href = URL.createObjectURL(blob); a.download = "alumni-data.js";
+    document.body.appendChild(a); a.click(); a.remove();
+    setTimeout(function(){ URL.revokeObjectURL(a.href); }, 1500);
+    downloaded = true; status();
+    toast(skipped ? sorted.length + " alumni diunduh. " + skipped + " baris dilewati (belum ada nama atau angkatan)." : "alumni-data.js diunduh. Sekarang unggah ke GitHub.");
+  });
+
+  window.addEventListener("beforeunload", function(e){ if (dirty() && !downloaded) { e.preventDefault(); e.returnValue = ""; } });
+
+  render();
+})();
+</script>
+</body>
+</html>

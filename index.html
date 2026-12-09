@@ -610,7 +610,7 @@ html.pf-open{overflow:hidden}
   dialog.pf{margin:auto auto 0;width:calc(100vw - 16px);max-height:calc(100dvh - 16px)}
   .pf-card{grid-template-columns:minmax(0,1fr);border-radius:26px 26px 18px 18px;overflow:auto;max-height:calc(100dvh - 16px)}
   .pf-photo{min-height:0;height:clamp(210px,35dvh,320px)}
-  .pf-photo::before{background:var(--pf-bg,none) center/cover no-repeat;filter:blur(20px) saturate(1.1);transform:scale(1.25);opacity:.9}
+  .pf-photo::before{background:var(--pf-bg,none) center/cover no-repeat;opacity:.3}
   .pf-photo.noimg::before{background:radial-gradient(70% 50% at 80% 0%,rgba(var(--glow),.28),transparent 70%);filter:none;transform:none;opacity:1}
   .pf-photo img{object-fit:contain;object-position:50% 50%;filter:drop-shadow(0 10px 24px rgba(19,15,7,.45))}
   .pf-photo::after{display:none}
@@ -671,9 +671,11 @@ footer{border-top:4px solid var(--red)}
 @media (max-width:980px){.hero-grid{padding:56px 0 64px}.about{grid-template-columns:1fr;gap:16px}}
 </style>
 <link rel="stylesheet" href="luxe.css?v=1">
+<link rel="stylesheet" href="fx.css?v=1">
 </head>
 
 <body>
+<div class="fx-ambient" aria-hidden="true"><i></i><i></i><i></i></div>
 <div class="sp-progress" id="progress" aria-hidden="true"></div>
 <a class="skip" href="#profil">Lewati ke konten</a>
 
@@ -707,7 +709,7 @@ footer{border-top:4px solid var(--red)}
       </div>
     </div>
     <div class="arch">
-      <div class="logo-stage"><div class="logo-glow" aria-hidden="true"></div><div class="arch-logo" role="img" aria-label="Logo"></div></div>
+      <div class="logo-stage"><div class="logo-glow" aria-hidden="true"></div><span class="ring-halo" aria-hidden="true"></span><span class="ring-shine" aria-hidden="true"></span><span class="ring-spark" aria-hidden="true"></span><span class="ring-lap" aria-hidden="true"></span><div class="arch-logo" role="img" aria-label="Logo"></div></div>
       <div class="arch-title" data-s="hero.kartuJudul">HAPIA</div>
       <div class="arch-sub" data-s="hero.kartuSub"></div>
     </div>
@@ -724,6 +726,17 @@ footer{border-top:4px solid var(--red)}
     </ul>
   </div>
 </div>
+
+<!-- ========== PAPAN ACARA ========== -->
+<section id="papan" class="papan-sec" aria-labelledby="papan-title" hidden>
+  <div class="wrap">
+    <div class="sec-head">
+      <h2 id="papan-title">Papan acara</h2>
+      <p>Agenda terdekat, ditampilkan seperti papan pengumuman. Geser, atau pakai panah untuk melihat acara lain.</p>
+    </div>
+    <div class="pbd" id="pbd"></div>
+  </div>
+</section>
 
 <!-- ========== PROFIL ========== -->
 <section id="profil">
@@ -852,6 +865,22 @@ footer{border-top:4px solid var(--red)}
 </section>
 
 <!-- ========== PUJIAN & KRITIK (teaser) ========== -->
+<!-- ========== BUKU ALUMNI ========== -->
+<section id="alumni" class="alt" aria-labelledby="alumni-title">
+  <div class="wrap">
+    <div class="sec-head">
+      <h2 id="alumni-title">Buku alumni</h2>
+      <p>Daftar nama dan nomor telepon alumni, dikelompokkan per angkatan. Pilih angkatan untuk membukanya.</p>
+    </div>
+    <div class="al-tools">
+      <label class="al-search"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg><input id="al-q" type="search" placeholder="Cari nama atau nomor telepon" autocomplete="off" aria-label="Cari alumni"></label>
+      <p class="al-sum" id="al-sum" aria-live="polite"></p>
+    </div>
+    <div id="al-list"></div>
+    <p class="al-empty" id="al-empty" hidden>Data alumni belum tersedia.</p>
+  </div>
+</section>
+
 <section id="rapot-info">
   <div class="wrap">
     <div class="sec-head">
@@ -1380,8 +1409,8 @@ footer{border-top:4px solid var(--red)}
   var q = function(s){ return document.querySelector(s); };
   /* Tiap grup = satu "panggung". Hero + statistik dihitung satu kesatuan. */
   var groups = [
-    [q("#beranda"), q("#home>.stats")], [q("#profil")], [q("#pengurus")], [q("#program")],
-    [q("#sop-info")], [q("#panduan-info")], [q("#kalender")], [q("#rapot-info")],
+    [q("#beranda"), q("#home>.stats")], [q("#papan")], [q("#profil")], [q("#pengurus")], [q("#program")],
+    [q("#sop-info")], [q("#panduan-info")], [q("#kalender")], [q("#alumni")], [q("#rapot-info")],
     [q("#aspirasi-info")], [q("#corner")], [q("#kontak")]
   ].map(function(g){ return g.filter(Boolean); }).filter(function(g){ return g.length; });
   var root = document.documentElement, current = -2, busy = false;
@@ -1443,6 +1472,11 @@ footer{border-top:4px solid var(--red)}
 (function(){var t=Math.floor(Date.now()/300000);["asta-data.js","panduan-data.js"].forEach(function(f){document.write('<script src="'+f+'?t='+t+'"><\/script>');});})();
 </script>
 <script src="ai.js?v=8"></script>
+<script>__LOAD("alumni-data.js");</script>
+<script src="stars.js?v=2" defer></script>
+<script src="fx.js?v=1" defer></script>
+<script src="papan.js?v=1" defer></script>
+<script src="alumni.js?v=1" defer></script>
 
 <script src="luxe.js?v=1" defer></script>
 </body>

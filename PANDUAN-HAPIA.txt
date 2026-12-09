@@ -17,6 +17,7 @@ admin-situs.html      Pengaturan Situs: nama, logo, teks beranda, profil/visi/mi
 admin-anggota.html    Pimpinan inti, kelompok (bebas namanya: Divisi, Bidang, dst), unit, anggota.
                                                                     -> unduh anggota.js
 admin-kalender.html   Agenda kegiatan                               -> unduh events.js
+admin-alumni.html     Buku alumni: nama, telepon, angkatan       -> unduh alumni-data.js
 admin-pengumuman.html Teks berjalan "Info terbaru"                  -> unduh pengumuman.js
 admin-sop.html        Dokumen SOP                                   -> unduh sop-data.js
 admin-panduan.html    Buku panduan (PDF)                            -> unduh panduan-data.js
@@ -30,7 +31,7 @@ hapus file admin*.html dari repositori bila tidak diperlukan.
 
 4. MENU YANG AKTIF
 Aktif dari awal : Profil, Pengurus, Program, Kalender, Aspirasi, Corner.
-Mati dari awal  : Pusat SOP, Panduan, Rapot, Asisten. Nyalakan di Pengaturan Situs > Menu
+Mati dari awal  : Buku alumni (data pribadi, nyalakan setelah sadar privasi), Pusat SOP, Panduan, Rapot, Asisten. Nyalakan di Pengaturan Situs > Menu
                   setelah isinya siap.
 
 5. DATA AWAL
@@ -48,5 +49,6 @@ kirim tidak aktif dan situs tetap berjalan.
 - Kata sandi mode uji Rapot: hapia2026 (ganti lewat admin-rapot / rapot-config.js).
 
 8. BERKAS PENTING
+fx.css fx.js papan.js alumni.js stars.js tampilan latar, cincin logo, papan acara, dan buku alumni (jangan dihapus).
 index.html halaman utama | situs.js pengaturan pusat | *-data.js, anggota.js, events.js,
 pengumuman.js data yang diunggah ulang | logo.* favicon.png og-image.jpg gambar merek.

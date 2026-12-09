@@ -67,7 +67,7 @@
     sosmed: [],
     footer: { deskripsi: "", hakcipta: "" },
     /* true = tampil, false = disembunyikan dari menu dan beranda */
-    modul: { profil: true, pengurus: true, program: true, sop: false, panduan: false, kalender: true, rapot: false, aspirasi: true, corner: true, asisten: false }
+    modul: { profil: true, pengurus: true, program: true, sop: false, panduan: false, kalender: true, alumni: false, rapot: false, aspirasi: true, corner: true, asisten: false }
   };
 
   function isObj(x) { return x && typeof x === "object" && !Array.isArray(x); }
@@ -158,9 +158,9 @@
   var NAVLIST = [
     ["profil", "#profil", "Profil"], ["pengurus", "#pengurus", "Pengurus"], ["program", "#program", "Program"],
     ["sop", "#sop", "SOP"], ["panduan", "#panduan", "Panduan"], ["rapot", "#rapot", "Rapot"],
-    ["kalender", "#kalender", "Kalender"], ["aspirasi", "#aspirasi", "Aspirasi"], ["corner", "#corner", "Corner"]
+    ["kalender", "#kalender", "Kalender"], ["alumni", "#alumni", "Alumni"], ["aspirasi", "#aspirasi", "Aspirasi"], ["corner", "#corner", "Corner"]
   ];
-  var SECTION = { profil: "profil", pengurus: "pengurus", program: "program", sop: "sop-info", panduan: "panduan-info", kalender: "kalender", rapot: "rapot-info", aspirasi: "aspirasi-info", corner: "corner" };
+  var SECTION = { profil: "profil", pengurus: "pengurus", program: "program", sop: "sop-info", panduan: "panduan-info", kalender: "kalender", alumni: "alumni", rapot: "rapot-info", aspirasi: "aspirasi-info", corner: "corner" };
   root.SITUS_NAVLIST = NAVLIST;
 
   root.SITUS_APPLY = function () {
