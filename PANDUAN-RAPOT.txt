@@ -1,0 +1,54 @@
+PANDUAN RAPOT KINERJA HAPIA
+=============================
+
+FILE
+- rapot-core.js     : instrumen penilaian (5 indikator kepala bagian, 5 indikator anggota, skala 1-5), kategori, dan sambungan data
+- rapot-app.js      : halaman publik #rapot (daftar orang), #rapot/<bagian>/<nama>[/<YYYY-MM>] (rapot pribadi), #rapot/isi/<kode> (formulir kepala bagian)
+- rapot.css         : tampilan
+- rapot-config.js   : alamat Google Apps Script (diisi sekali)
+- admin-rapot.html  : admin pengelola (password, periode, barcode, penilaian, grafik)
+- apps-script-rapot.gs.txt : backend Google Sheets (aturan penilaiannya sama dengan rapot-core.js)
+- Diubah: index.html (versi file CSS/JS), rapot-app.js, rapot-core.js, rapot.css, admin-rapot.html, apps-script-rapot.gs.txt
+
+TAMPILAN PUBLIK
+- #rapot menampilkan sampul buku per bagian (sesuai kelompok yang kamu atur di admin-anggota), sama seperti halaman Buku Panduan. Mengetik di kolom cari menampilkan daftar nama.
+- Ketuk sampul atau tombol Buka: muncul kepala bagian di atas dan anggota di bawahnya. Tombol Unduh PDF membuka dialog cetak (pilih Simpan sebagai PDF).
+- Ketuk satu nama untuk membuka rapot pribadinya. Rapot tersusun seperti dokumen buku panduan:
+  1 Identitas, 2 Ringkasan nilai, 3 Tabel penilaian, 4 Perkembangan per periode, 5 Catatan penilai, 6 Skala dan predikat.
+- Bila orang itu punya lebih dari satu periode, pilihan periode muncul di atas dokumen.
+
+INSTRUMEN
+- Kepala bagian dinilai pengelola pada 5 indikator:
+  1 Pencapaian Program Kerja, 2 Kualitas Pelaksanaan Program, 3 Efektivitas Koordinasi Internal,
+  4 Kontribusi terhadap Organisasi, 5 Evaluasi dan Pengembangan Bagian.
+- Anggota dinilai kepala bagiannya pada 5 indikator:
+  1 Kualitas Hasil Kerja, 2 Kedisiplinan, 3 Tanggung Jawab, 4 Inisiatif dan Proaktivitas, 5 Kerja Sama dan Komunikasi.
+  (Teks indikator ada di rapot-core.js: R.IND_M untuk kepala bagian, R.IND_A untuk anggota.)
+- Skala 1-5, nilai maksimum 25. Kategori: 23-25 Sangat Baik, 19-22 Baik, 15-18 Cukup, 10-14 Kurang, 5-9 Sangat Kurang.
+- Nilai lama (10 indikator) tidak ditampilkan lagi, tetapi tidak dihapus dari penyimpanan.
+
+ALUR
+1. pengelola buka admin-rapot.html, masuk dengan password.
+2. Tab Periode: pilih bulan dan tahun, Tambah. Tekan Barcode, bagikan ke para kepala bagian.
+3. Kepala bagian scan, pilih bagiannya, menilai tiap anggotanya (5 indikator, 1-5), Kirim. Bagian yang sudah mengirim
+   hilang dari pilihan periode itu. Salah kirim: pengelola tekan "Buka lagi".
+4. Tab Nilai Menteri: pengelola menilai semua kepala bagian dalam satu daftar (5 indikator). Tab Nilai Anggota: mengoreksi nilai anggota. Periode harus sudah ditambahkan lebih dulu.
+5. Tekan "Tampilkan di situs" agar rapot bulan itu muncul di #rapot.
+6. Tab Grafik: donat, batang, garis, radar per periode, bagian, atau orang.
+
+MENGAKTIFKAN PENYIMPANAN BERSAMA (sekali saja, wajib agar barcode bisa dipakai banyak perangkat)
+1. Buat Google Sheet BARU khusus rapot.
+2. Ekstensi > Apps Script. Tempel isi apps-script-rapot.gs.txt.
+3. Isi KODE_ADMIN dengan password admin pengelola (minimal 6 karakter).
+4. Jalankan fungsi "setup" sekali (beri izin).
+5. Terapkan > Deployment baru > Aplikasi web. Jalankan sebagai: Saya. Akses: Siapa saja.
+6. Salin URL berakhiran /exec ke rapot-config.js (window.RAPOT_ENDPOINT). Tes: buka URL itu di browser,
+   harus muncul "ok":true dan "kode":"sudah diatur".
+7. Bila kode skrip diubah, buat Deployment BARU lalu perbarui URL.
+8. Unggah semua file ke GitHub (menimpa yang lama).
+
+CATATAN
+- Sebelum RAPOT_ENDPOINT diisi, semuanya berjalan dalam "mode uji" (data hanya di peramban itu).
+  Di admin ada tombol "Isi data contoh" untuk melihat tampilan dan grafik.
+- Password admin dicek di server (KODE_ADMIN), bukan di kode situs. Nilai yang diterbitkan bisa dibaca siapa pun.
+- Nilai dikaitkan ke nama di anggota.js. Bila nama diubah di sana, nilai lama dengan nama lama tidak tampil.

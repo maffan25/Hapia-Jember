@@ -1,0 +1,322 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow">
+<meta name="theme-color" content="#0b2f1d">
+<title>Pengaturan Situs</title>
+<link rel="icon" type="image/png" href="favicon.png">
+<script src="situs-data.js"></script>
+<script src="situs.js"></script>
+<script>SITUS_ADMIN("Pengaturan Situs")</script>
+<style>
+:root{--ink:#0b2f1d;--gold:#f8d24a;--cream:#fffbef;--sand:#f6efd5;--line:#e6dbb4;--muted:#5f6b62;--green:#0d6e2f;--red:#c8161d;--r:16px;
+  --serif:Georgia,"Times New Roman",serif;--sans:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+*{box-sizing:border-box;margin:0}
+html{-webkit-text-size-adjust:100%}
+body{font:16px/1.55 var(--sans);background:var(--cream);color:var(--ink);padding:env(safe-area-inset-top) 0 calc(96px + env(safe-area-inset-bottom))}
+.wrap{max-width:900px;margin:0 auto;padding:0 20px}
+header{background:var(--ink);color:#f6f3df;padding:28px 0 26px;border-bottom:4px solid var(--red)}
+header h1{font:700 clamp(26px,5vw,36px)/1.15 var(--serif);color:#fff}
+header p{color:#d3e8d9;margin-top:6px;max-width:620px}
+.tag{display:inline-block;background:var(--gold);color:var(--ink);font-weight:700;font-size:12.5px;border-radius:999px;padding:3px 12px;margin-bottom:12px}
+.menu-admin{display:inline-block;margin-bottom:10px;font-size:13.5px;font-weight:600;color:#f8d24a;text-decoration:underline;text-underline-offset:3px}.menu-admin:hover{color:#fff}
+.status{position:sticky;top:0;z-index:20;background:var(--sand);border-bottom:1px solid var(--line);padding:10px 0;font-size:14.5px}
+.status .wrap{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+.dot{width:10px;height:10px;border-radius:50%;background:#a0b7a5;flex:none}
+.status.dirty .dot{background:var(--gold);box-shadow:0 0 0 4px rgba(248,210,74,.35)}
+.status.done .dot{background:var(--green)}
+.btn{font:600 15px var(--sans);border:1.5px solid var(--ink);background:transparent;color:var(--ink);border-radius:999px;padding:9px 18px;cursor:pointer;transition:background .15s,transform .15s;display:inline-flex;gap:8px;align-items:center;justify-content:center;text-decoration:none}
+.btn:hover{background:var(--sand)}.btn:active{transform:scale(.97)}
+.btn.gold{background:var(--gold);border-color:var(--gold)}.btn.gold:hover{background:#f3c92f}
+.btn.dark{background:var(--ink);color:#fff}.btn.dark:hover{background:#1b5a38}
+.btn.sm{padding:6px 14px;font-size:13.5px}.btn.red{border-color:var(--red);color:var(--red)}.btn.red:hover{background:#fde8e8}
+input,select,textarea{font:inherit;color:var(--ink);background:#fff;border:1.5px solid var(--line);border-radius:12px;padding:10px 14px;width:100%}
+input:focus,select:focus,textarea:focus,summary:focus-visible,.btn:focus-visible{outline:0;border-color:var(--ink);box-shadow:0 0 0 4px rgba(248,210,74,.45)}
+textarea{min-height:96px;resize:vertical}
+label{font-weight:600;font-size:14px;display:grid;gap:6px}label small{font-weight:400;color:var(--muted)}
+.sec{background:#fff;border:1px solid var(--line);border-radius:var(--r);margin-top:14px;box-shadow:0 6px 18px -14px rgba(11,47,29,.4)}
+.sec>summary{cursor:pointer;list-style:none;padding:16px 20px;font:700 18px var(--serif);display:flex;align-items:center;gap:12px}
+.sec>summary::-webkit-details-marker{display:none}
+.sec>summary::after{content:"";margin-left:auto;width:10px;height:10px;border-right:2px solid var(--ink);border-bottom:2px solid var(--ink);transform:rotate(45deg);transition:transform .2s}
+.sec[open]>summary::after{transform:rotate(-135deg)}
+.sec>summary small{font:500 13.5px var(--sans);color:var(--muted)}
+.sb{padding:4px 20px 20px;display:grid;gap:14px}
+.g2{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.hint{font-size:13.5px;color:var(--muted)}
+.logo-box{display:flex;gap:18px;align-items:center;flex-wrap:wrap;background:var(--sand);border-radius:14px;padding:14px}
+.logo-prev{width:120px;height:100px;background:#fff center/contain no-repeat;border-radius:12px;border:1px solid var(--line)}
+.rowi{display:grid;gap:10px;background:#fffdf3;border:1px solid var(--line);border-radius:14px;padding:14px}
+.rowi .top{display:flex;gap:8px;align-items:center;justify-content:space-between}
+.rowi .top b{font-size:13px;color:var(--muted);letter-spacing:.05em;text-transform:uppercase}
+.mods{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:10px}
+.mod{display:flex;gap:12px;align-items:flex-start;border:1.5px solid var(--line);border-radius:14px;padding:12px 14px;background:#fff;cursor:pointer;font-weight:400}
+.mod input{width:20px;height:20px;margin-top:3px;accent-color:var(--green);flex:none;padding:0}
+.mod b{display:block;font-size:15px}.mod span{font-size:13px;color:var(--muted)}
+.banner{background:#fff7d6;border:1px solid #ecd67a;border-radius:var(--r);padding:14px 18px;margin-top:18px;display:flex;gap:12px;flex-wrap:wrap;align-items:center}
+.banner span{flex:1;min-width:200px}
+.how{background:#fff;border:1px solid var(--line);border-radius:var(--r);padding:4px 20px;margin-top:26px}
+.how summary{cursor:pointer;font-weight:700;padding:14px 0}
+.how ol{padding:0 0 14px 20px;color:#26402f}.how li{margin-bottom:6px}
+.toast{position:fixed;left:50%;bottom:calc(20px + env(safe-area-inset-bottom));transform:translate(-50%,30px);background:var(--ink);color:#fff;border-radius:999px;padding:12px 22px;font-weight:600;opacity:0;pointer-events:none;transition:.3s;z-index:60;max-width:calc(100vw - 32px)}
+.toast.on{opacity:1;transform:translate(-50%,0)}
+@media (max-width:620px){.g2{grid-template-columns:1fr}}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+<header><div class="wrap"><a class="menu-admin" href="admin.html">&larr; Menu admin</a><br><span class="tag">Khusus pengelola</span><h1>Pengaturan Situs</h1><p>Atur nama, logo, teks beranda, visi dan misi, program kerja, kontak, dan menu yang tampil. Setelah selesai, unduh <b>situs-data.js</b> lalu unggah ke GitHub. Semua pengunjung akan melihat isi yang sama.</p></div></header>
+
+<div class="status" id="status" role="status"><div class="wrap"><i class="dot"></i><span id="stxt"></span><span style="flex:1"></span><a class="btn sm" id="prev" href="index.html?pratinjau=1" target="_blank" rel="noopener">Pratinjau</a><button class="btn gold sm" id="dl" type="button">Unduh situs-data.js</button></div></div>
+
+<main class="wrap">
+  <div class="banner" id="draft" hidden><span>Ada draf yang belum diterbitkan dari sesi sebelumnya di perangkat ini.</span><button class="btn sm dark" id="draft-ok" type="button">Pulihkan draf</button><button class="btn sm" id="draft-no" type="button">Buang</button></div>
+  <div id="root"></div>
+
+  <details class="how" open>
+    <summary>Cara menerbitkan perubahan ke situs</summary>
+    <ol>
+      <li>Ubah isian di atas. Tekan <b>Pratinjau</b> untuk melihat hasilnya di beranda (draf hanya terlihat di perangkat ini).</li>
+      <li>Tekan <b>Unduh situs-data.js</b>.</li>
+      <li>Buka repositori situs di GitHub, unggah file itu dan timpa <b>situs-data.js</b> yang lama, lalu <b>Commit</b>.</li>
+      <li>Tunggu satu sampai lima menit. Setelah itu semua orang yang membuka situs melihat versi terbaru.</li>
+    </ol>
+  </details>
+  <p style="margin-top:20px"><button class="btn red sm" id="reset" type="button">Kembalikan ke versi yang sedang tayang</button></p>
+</main>
+<div class="toast" id="toast" role="status"></div>
+
+<script>
+(function(){
+  "use strict";
+  var KEY = "hapia-situs-draft";
+  var DEF = window.SITUS_DEF, MERGE = window.SITUS_MERGE;
+  function $(id){ return document.getElementById(id); }
+  function esc(t){ return String(t == null ? "" : t).replace(/[&<>"]/g, function(c){ return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]; }); }
+  function copy(o){ return JSON.parse(JSON.stringify(o)); }
+  function getp(o, p){ p.split(".").forEach(function(k){ o = o == null ? o : o[k]; }); return o; }
+  function setp(o, p, v){ var a = p.split("."), k = a.pop(); a.forEach(function(x){ if (typeof o[x] !== "object" || o[x] === null) o[x] = {}; o = o[x]; }); o[k] = v; }
+
+  var SITE = copy(window.SITUS), SITESIG = JSON.stringify(SITE), D = copy(SITE), downloaded = false, tT;
+
+  /* ---- diff terhadap bawaan: hanya yang berbeda ditulis ke situs-data.js ---- */
+  function diff(a, b){
+    var out = {}, k, any = false;
+    for (k in a){
+      var x = a[k], y = b ? b[k] : undefined;
+      if (x && typeof x === "object" && !Array.isArray(x)){ var d = diff(x, y && typeof y === "object" ? y : {}); if (d){ out[k] = d; any = true; } }
+      else if (JSON.stringify(x) !== JSON.stringify(y)){ out[k] = x; any = true; }
+    }
+    return any ? out : null;
+  }
+  function clean(d){
+    var c = copy(d);
+    c.profil.misi = (c.profil.misi || []).map(function(x){ return String(x).trim(); }).filter(Boolean);
+    c.program.daftar = (c.program.daftar || []).filter(function(x){ return x && String(x.judul || "").trim(); });
+    c.sosmed = (c.sosmed || []).filter(function(x){ return x && String(x.nama || "").trim(); });
+    return c;
+  }
+  function output(){
+    var d = diff(clean(D), DEF) || {};
+    return "/* situs-data.js: pengaturan situs " + (D.nama || "") + " (nama, logo, teks beranda, visi misi, program, kontak, menu).\n   Jangan diedit manual. Gunakan admin-situs.html, lalu unduh file ini dan unggah ke GitHub.\n   Terakhir dibuat: " + new Date().toLocaleString("id-ID") + " */\nwindow.SITUS_DATA = " + JSON.stringify(d, null, 1) + ";\n";
+  }
+
+  /* ---- skema formulir ---- */
+  var MODS = [
+    ["profil","Profil (visi dan misi)","Visi, misi, dan tentang organisasi"],
+    ["pengurus","Kepengurusan","Daftar pimpinan dan anggota (dari anggota.js)"],
+    ["program","Program kerja","Daftar program di bawah"],
+    ["kalender","Kalender kegiatan","Agenda dari events.js"],
+    ["aspirasi","Pujian dan kritik","Butuh Google Apps Script (aspirasi-config.js)"],
+    ["corner","Corner","Layanan, event, dan absensi per bagian"],
+    ["sop","Pusat SOP","Isi lewat admin-sop.html"],
+    ["panduan","Buku panduan","Unggah PDF per bagian ke folder panduan/"],
+    ["rapot","Rapot kinerja","Penilaian kinerja per periode"],
+    ["asisten","Asisten AI","Menjawab dari SOP dan buku panduan"]
+  ];
+  var SEC = [
+    {t:"Identitas", s:"nama, logo, deskripsi", open:true, f:[
+      {p:"nama", l:"Nama singkat", ph:"HAPIA", h:"Tampil di header, footer, dan judul tab."},
+      {p:"lengkap", l:"Nama lengkap organisasi", ph:"Tulis kepanjangan nama organisasi", h:"Tampil di footer dan bagian lain yang memerlukan nama panjang."},
+      {p:"sub", l:"Keterangan di bawah nama (header)", ph:"Situs resmi"},
+      {p:"lembaga", l:"Lembaga atau wilayah (opsional)", ph:"mis. nama kampus, kota, atau negara", h:"Tampil di footer."},
+      {p:"deskripsi", l:"Deskripsi singkat situs", a:1, h:"Dipakai mesin pencari dan pratinjau tautan. Boleh memakai {nama}."},
+      {logo:1}
+    ]},
+    {t:"Beranda", s:"teks utama dan tombol", f:[
+      {p:"hero.tag", l:"Sapaan kecil di atas judul", h:"Boleh memakai {nama}."},
+      {p:"hero.judul", l:"Judul besar", a:1},
+      {p:"hero.lead", l:"Kalimat pembuka", a:1},
+      {g:[{p:"hero.tombol1.teks", l:"Tombol 1: teks"},{p:"hero.tombol1.href", l:"Tombol 1: tujuan", ph:"#profil atau https://..."}]},
+      {g:[{p:"hero.tombol2.teks", l:"Tombol 2: teks"},{p:"hero.tombol2.href", l:"Tombol 2: tujuan", ph:"#kalender atau https://..."}]},
+      {g:[{p:"hero.kartuJudul", l:"Tulisan di bawah logo (besar)"},{p:"hero.kartuSub", l:"Tulisan di bawah logo (kecil)"}]},
+      {g:[{p:"stat.pimpinan", l:"Label angka 1 (jumlah pimpinan)"},{p:"stat.unit", l:"Label angka 2 (jumlah unit)"}]},
+      {g:[{p:"stat.anggota", l:"Label angka 3 (jumlah anggota)"},{p:"stat.agenda", l:"Label angka 4 (agenda)"}]}
+    ]},
+    {t:"Profil, visi, dan misi", s:"tentang, visi, misi", f:[
+      {g:[{p:"profil.judul", l:"Judul bagian"},{p:"profil.tentangJudul", l:"Judul 'tentang'"}]},
+      {p:"profil.intro", l:"Kalimat pengantar", a:1},
+      {p:"profil.tentang", l:"Tentang organisasi (opsional)", a:1, big:1, h:"Pisahkan paragraf dengan satu baris kosong. Kosongkan bila tidak ingin menampilkannya."},
+      {p:"profil.visi", l:"Visi", a:1},
+      {p:"profil.misi", l:"Misi", list:1, h:"Satu misi per baris."}
+    ]},
+    {t:"Kepengurusan, kalender, corner, aspirasi", s:"judul dan pengantar bagian", f:[
+      {g:[{p:"pengurus.judul", l:"Kepengurusan: judul"},{p:"pengurus.intro", l:"Kepengurusan: pengantar"}]},
+      {p:"pengurus.kosong", l:"Teks bila data pengurus kosong"},
+      {g:[{p:"kalender.judul", l:"Kalender: judul"},{p:"kalender.intro", l:"Kalender: pengantar"}]},
+      {g:[{p:"corner.judul", l:"Corner: judul", h:"Boleh memakai {nama}."},{p:"corner.intro", l:"Corner: pengantar"}]},
+      {g:[{p:"corner.teaserJudul", l:"Corner: judul kartu"},{p:"corner.teaser", l:"Corner: isi kartu"}]},
+      {g:[{p:"aspirasi.judul", l:"Aspirasi: judul"},{p:"aspirasi.intro", l:"Aspirasi: pengantar"}]},
+      {g:[{p:"asisten.nama", l:"Nama asisten AI"},{p:"asisten.deskripsi", l:"Deskripsi asisten"}]}
+    ]},
+    {t:"Program kerja", s:"daftar program", f:[
+      {g:[{p:"program.judul", l:"Judul bagian"},{p:"program.intro", l:"Kalimat pengantar"}]},
+      {g:[{p:"program.kosongJudul", l:"Judul bila belum ada program"},{p:"program.kosong", l:"Teks bila belum ada program"}]},
+      {prog:1}
+    ]},
+    {t:"Kontak dan media sosial", s:"tampil di footer", f:[
+      {g:[{p:"kontak.email", l:"Email", ph:"halo@contoh.id"},{p:"kontak.whatsapp", l:"WhatsApp", ph:"+62 812 ..."}]},
+      {g:[{p:"kontak.telepon", l:"Telepon (opsional)"},{p:"kontak.alamat", l:"Alamat (opsional)"}]},
+      {sos:1}
+    ]},
+    {t:"Footer", s:"deskripsi dan hak cipta", f:[
+      {p:"footer.deskripsi", l:"Kalimat di footer (opsional)", a:1, h:"Bila kosong, dipakai nama lengkap."},
+      {p:"footer.hakcipta", l:"Nama pemegang hak cipta", ph:"HAPIA", h:"Bila kosong, dipakai nama singkat."}
+    ]},
+    {t:"Menu dan bagian yang tampil", s:"hidupkan atau matikan", f:[{mods:1}]}
+  ];
+
+  function fld(f){
+    var v = getp(D, f.p), id = "f-" + f.p.replace(/\./g, "-");
+    if (f.list) v = (v || []).join("\n");
+    var ph = f.ph ? ' placeholder="' + esc(f.ph) + '"' : "";
+    var inp = (f.a || f.list) ? '<textarea id="' + id + '" data-p="' + f.p + '"' + (f.list ? ' data-list="1"' : "") + ph + (f.big ? ' style="min-height:170px"' : "") + '>' + esc(v == null ? "" : v) + '</textarea>'
+      : '<input id="' + id + '" data-p="' + f.p + '" value="' + esc(v == null ? "" : v) + '"' + ph + '>';
+    return '<label for="' + id + '">' + esc(f.l) + (f.h ? '<small>' + esc(f.h) + '</small>' : "") + inp + '</label>';
+  }
+  function logoBlock(){
+    var src = D.logo && D.logo.data ? D.logo.data : "logo.webp";
+    return '<div class="logo-box"><div class="logo-prev" id="lp" style="background-image:url(&quot;' + esc(src) + '&quot;)"></div><div style="flex:1;min-width:220px;display:grid;gap:8px"><b>Logo</b><span class="hint">Unggah gambar logo (PNG, WebP, atau JPG; latar transparan paling bagus). Logo dikecilkan otomatis dan tersimpan di situs-data.js, tampil di header, beranda, footer, dan ikon tab.</span><span style="display:flex;gap:8px;flex-wrap:wrap"><button type="button" class="btn sm dark" id="lg-up">Unggah logo baru</button><button type="button" class="btn sm" id="lg-reset"' + (D.logo && D.logo.data ? "" : " hidden") + '>Pakai logo bawaan</button></span><input type="file" id="lg-file" accept="image/*" hidden></div></div>';
+  }
+  var STAT = ["Direncanakan","Berjalan","Selesai"];
+  function progBlock(){
+    var L = D.program.daftar || [], h = '<div style="display:grid;gap:12px"><b>Daftar program</b>';
+    if (!L.length) h += '<p class="hint">Belum ada program. Selama kosong, beranda menampilkan teks "' + esc(D.program.kosongJudul) + '".</p>';
+    L.forEach(function(x, i){
+      h += '<div class="rowi"><div class="top"><b>Program ' + (i + 1) + '</b><span style="display:flex;gap:6px"><button type="button" class="btn sm" data-a="pup" data-i="' + i + '" aria-label="Naikkan">&uarr;</button><button type="button" class="btn sm" data-a="pdown" data-i="' + i + '" aria-label="Turunkan">&darr;</button><button type="button" class="btn sm red" data-a="pdel" data-i="' + i + '">Hapus</button></span></div>' +
+        '<label>Nama program<input data-r="program" data-i="' + i + '" data-k="judul" value="' + esc(x.judul) + '" maxlength="120"></label>' +
+        '<div class="g2"><label>Bagian penanggung jawab<input data-r="program" data-i="' + i + '" data-k="bagian" value="' + esc(x.bagian || "") + '" maxlength="80"></label><label>Waktu<input data-r="program" data-i="' + i + '" data-k="waktu" value="' + esc(x.waktu || "") + '" maxlength="60" placeholder="mis. Januari 2027"></label></div>' +
+        '<label>Status<select data-r="program" data-i="' + i + '" data-k="status">' + STAT.map(function(s){ return '<option' + (x.status === s ? " selected" : "") + '>' + s + '</option>'; }).join("") + '</select></label>' +
+        '<label>Deskripsi<textarea data-r="program" data-i="' + i + '" data-k="deskripsi" style="min-height:70px">' + esc(x.deskripsi || "") + '</textarea></label></div>';
+    });
+    return h + '<div><button type="button" class="btn sm dark" data-a="padd">+ Tambah program</button></div></div>';
+  }
+  function sosBlock(){
+    var L = D.sosmed || [], h = '<div style="display:grid;gap:12px"><b>Media sosial</b><datalist id="sn"><option>Instagram</option><option>YouTube</option><option>TikTok</option><option>Facebook</option><option>X</option><option>Telegram</option><option>Website</option></datalist>';
+    if (!L.length) h += '<p class="hint">Belum ada media sosial.</p>';
+    L.forEach(function(x, i){
+      h += '<div class="rowi"><div class="top"><b>Akun ' + (i + 1) + '</b><button type="button" class="btn sm red" data-a="sdel" data-i="' + i + '">Hapus</button></div>' +
+        '<div class="g2"><label>Platform<input list="sn" data-r="sosmed" data-i="' + i + '" data-k="nama" value="' + esc(x.nama) + '" maxlength="30"></label><label>Nama akun<input data-r="sosmed" data-i="' + i + '" data-k="akun" value="' + esc(x.akun || "") + '" maxlength="40" placeholder="@hapia"></label></div>' +
+        '<label>Tautan<input data-r="sosmed" data-i="' + i + '" data-k="url" value="' + esc(x.url || "") + '" placeholder="https://instagram.com/..."></label></div>';
+    });
+    return h + '<div><button type="button" class="btn sm dark" data-a="sadd">+ Tambah akun</button></div></div>';
+  }
+  function modsBlock(){
+    return '<p class="hint">Bagian yang dimatikan hilang dari menu dan beranda. Bagian SOP, panduan, rapot, dan asisten sebaiknya dinyalakan setelah isinya siap.</p><div class="mods">' +
+      MODS.map(function(m){ var on = !(D.modul[m[0]] === false); return '<label class="mod"><input type="checkbox" data-m="' + m[0] + '"' + (on ? " checked" : "") + '><span><b>' + esc(m[1]) + '</b><span>' + esc(m[2]) + '</span></span></label>'; }).join("") + '</div>';
+  }
+  function render(){
+    var open = {}; [].forEach.call(document.querySelectorAll("#root details.sec"), function(d, i){ open[i] = d.open; });
+    $("root").innerHTML = SEC.map(function(sc, si){
+      var isOpen = (open[si] != null ? open[si] : !!sc.open);
+      return '<details class="sec"' + (isOpen ? " open" : "") + '><summary>' + esc(sc.t) + ' <small>' + esc(sc.s) + '</small></summary><div class="sb">' +
+        sc.f.map(function(f){
+          if (f.g) return '<div class="g2">' + f.g.map(fld).join("") + '</div>';
+          if (f.logo) return logoBlock(); if (f.prog) return progBlock(); if (f.sos) return sosBlock(); if (f.mods) return modsBlock();
+          return fld(f);
+        }).join("") + '</div></details>';
+    }).join("");
+    status();
+  }
+
+  /* ---- status, draf, simpan ---- */
+  function dirty(){ return JSON.stringify(clean(D)) !== JSON.stringify(clean(SITE)); }
+  function status(){
+    var d = dirty(), st = $("status");
+    st.className = "status" + (d ? (downloaded ? " done" : " dirty") : "");
+    $("stxt").innerHTML = !d ? "Sama dengan versi di situs." : downloaded ? "<b>File sudah diunduh.</b> Tinggal unggah ke GitHub." : "<b>Ada perubahan belum diterbitkan.</b>";
+  }
+  function save(){ try { localStorage.setItem(KEY, JSON.stringify(D)); } catch (e) { toast("Draf tidak bisa disimpan otomatis (logo terlalu besar?). Unduh file sebelum menutup halaman."); } }
+  function touch(){ downloaded = false; save(); status(); }
+  function toast(m){ var t = $("toast"); t.textContent = m; t.classList.add("on"); clearTimeout(tT); tT = setTimeout(function(){ t.classList.remove("on"); }, 3400); }
+
+  var root = $("root");
+  root.addEventListener("input", function(e){
+    var t = e.target;
+    if (t.hasAttribute("data-p")){ var v = t.value; setp(D, t.getAttribute("data-p"), t.hasAttribute("data-list") ? v.split(/\r?\n/) : v); touch(); return; }
+    if (t.hasAttribute("data-r")){ var L = D[t.getAttribute("data-r")]; if (t.getAttribute("data-r") === "program") L = D.program.daftar; L[+t.getAttribute("data-i")][t.getAttribute("data-k")] = t.value; touch(); }
+  });
+  root.addEventListener("change", function(e){
+    var t = e.target;
+    if (t.hasAttribute("data-m")){ D.modul[t.getAttribute("data-m")] = t.checked; touch(); return; }
+    if (t.id === "lg-file" && t.files[0]) loadLogo(t.files[0]);
+  });
+  root.addEventListener("click", function(e){
+    var b = e.target.closest("button"); if (!b) return;
+    if (b.id === "lg-up"){ $("lg-file").click(); return; }
+    if (b.id === "lg-reset"){ D.logo = {data: ""}; touch(); render(); toast("Logo bawaan dipakai."); return; }
+    var a = b.getAttribute("data-a"); if (!a) return; var i = +b.getAttribute("data-i"), P = D.program.daftar;
+    if (a === "padd"){ P.push({judul: "", bagian: "", waktu: "", status: "Direncanakan", deskripsi: ""}); touch(); render(); var ins = root.querySelectorAll('[data-k="judul"]'); if (ins.length) ins[ins.length - 1].focus(); }
+    if (a === "pdel"){ if (P[i].judul && !confirm("Hapus program \"" + P[i].judul + "\"?")) return; P.splice(i, 1); touch(); render(); }
+    if (a === "pup" && i > 0){ var x = P[i]; P[i] = P[i - 1]; P[i - 1] = x; touch(); render(); }
+    if (a === "pdown" && i < P.length - 1){ var y = P[i]; P[i] = P[i + 1]; P[i + 1] = y; touch(); render(); }
+    if (a === "sadd"){ D.sosmed.push({nama: "", akun: "", url: ""}); touch(); render(); }
+    if (a === "sdel"){ D.sosmed.splice(i, 1); touch(); render(); }
+  });
+
+  /* ---- logo: dikecilkan lalu disimpan sebagai data URL ---- */
+  function loadLogo(file){
+    if (!/^image\//.test(file.type)){ toast("Pilih file gambar."); return; }
+    var fr = new FileReader();
+    fr.onload = function(){
+      var im = new Image();
+      im.onload = function(){
+        var max = 640, sc = Math.min(1, max / Math.max(im.width, im.height)), w = Math.round(im.width * sc), h = Math.round(im.height * sc);
+        var c = document.createElement("canvas"); c.width = w; c.height = h; c.getContext("2d").drawImage(im, 0, 0, w, h);
+        var out = c.toDataURL("image/webp", 0.92); if (out.indexOf("data:image/webp") !== 0) out = c.toDataURL("image/png");
+        if (out.length > 400000){ out = c.toDataURL("image/webp", 0.75); }
+        D.logo = {data: out}; touch(); render(); toast("Logo diganti. Tekan Pratinjau untuk melihatnya.");
+      };
+      im.onerror = function(){ toast("Gambar tidak bisa dibaca."); };
+      im.src = fr.result;
+    };
+    fr.readAsDataURL(file);
+  }
+
+  /* ---- unduh, pulihkan, reset ---- */
+  $("dl").onclick = function(){
+    if (!String(D.nama || "").trim()){ toast("Nama singkat wajib diisi."); return; }
+    var blob = new Blob([output()], {type: "text/javascript"}), a = document.createElement("a");
+    a.href = URL.createObjectURL(blob); a.download = "situs-data.js"; document.body.appendChild(a); a.click(); a.remove();
+    setTimeout(function(){ URL.revokeObjectURL(a.href); }, 2000);
+    downloaded = true; status(); toast("situs-data.js diunduh. Sekarang unggah ke GitHub.");
+  };
+  $("reset").onclick = function(){
+    if (!confirm("Kembalikan semua pengaturan ke versi yang sedang tayang di situs? Perubahanmu akan hilang.")) return;
+    D = copy(SITE); downloaded = false; try { localStorage.removeItem(KEY); } catch (e) {} render(); toast("Dikembalikan ke versi situs.");
+  };
+  try {
+    var dr = JSON.parse(localStorage.getItem(KEY) || "null");
+    if (dr && JSON.stringify(clean(MERGE(DEF, dr))) !== JSON.stringify(clean(SITE))){
+      $("draft").hidden = false;
+      $("draft-ok").onclick = function(){ D = MERGE(DEF, dr); $("draft").hidden = true; render(); };
+      $("draft-no").onclick = function(){ $("draft").hidden = true; try { localStorage.removeItem(KEY); } catch (e) {} };
+    }
+  } catch (e) {}
+  window.addEventListener("beforeunload", function(e){ if (dirty() && !downloaded){ e.preventDefault(); e.returnValue = ""; } });
+  render();
+})();
+</script>
+</body>
+</html>

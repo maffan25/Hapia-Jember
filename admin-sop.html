@@ -1,0 +1,275 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow">
+<meta name="theme-color" content="#0b2f1d">
+<title>Editor SOP</title>
+<link rel="icon" type="image/png" href="favicon.png">
+<script src="situs-data.js"></script>
+<script src="situs.js"></script>
+<script>SITUS_ADMIN("Editor SOP")</script>
+<style>
+:root{--ink:#0b2f1d;--gold:#f8d24a;--cream:#fffbef;--sand:#f6efd5;--line:#e6dbb4;--muted:#5f6b62;--green:#0d6e2f;--red:#c8161d;--r:16px;
+  --serif:Georgia,"Times New Roman",serif;--sans:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+*{box-sizing:border-box;margin:0}
+html{-webkit-text-size-adjust:100%}
+body{font:16px/1.55 var(--sans);background:var(--cream);color:var(--ink);padding:env(safe-area-inset-top) 0 calc(96px + env(safe-area-inset-bottom))}
+.wrap{max-width:900px;margin:0 auto;padding:0 20px}
+header{background:var(--ink);color:#f6f3df;padding:28px 0 26px;border-bottom:4px solid var(--red)}
+header h1{font:700 clamp(26px,5vw,36px)/1.15 var(--serif);color:#fff}
+header p{color:#d3e8d9;margin-top:6px;max-width:620px}
+.tag{display:inline-block;background:var(--gold);color:var(--ink);font-weight:700;font-size:12.5px;border-radius:999px;padding:3px 12px;margin-bottom:12px}
+.menu-admin{display:inline-block;margin-bottom:10px;font-size:13.5px;font-weight:600;color:#f8d24a;text-decoration:underline;text-underline-offset:3px}.menu-admin:hover{color:#fff}
+.status{position:sticky;top:0;z-index:20;background:var(--sand);border-bottom:1px solid var(--line);padding:10px 0;font-size:14.5px}
+.status .wrap{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+.dot{width:10px;height:10px;border-radius:50%;background:#a0b7a5;flex:none}
+.status.dirty .dot{background:var(--gold);box-shadow:0 0 0 4px rgba(248,210,74,.35)}
+.status.done .dot{background:var(--green)}
+.btn{font:600 15px var(--sans);border:1.5px solid var(--ink);background:transparent;color:var(--ink);border-radius:999px;padding:9px 18px;cursor:pointer;transition:background .15s,transform .15s;display:inline-flex;gap:8px;align-items:center;justify-content:center;text-decoration:none}
+.btn:hover{background:var(--sand)}.btn:active{transform:scale(.97)}
+.btn.gold{background:var(--gold);border-color:var(--gold)}.btn.gold:hover{background:#f3c92f}
+.btn.dark{background:var(--ink);color:#fff}.btn.dark:hover{background:#1b5a38}
+.btn.sm{padding:6px 14px;font-size:13.5px}.btn.red{border-color:var(--red);color:var(--red)}.btn.red:hover{background:#fde8e8}
+input,select,textarea{font:inherit;color:var(--ink);background:#fff;border:1.5px solid var(--line);border-radius:12px;padding:10px 14px;width:100%}
+input:focus,select:focus,textarea:focus,summary:focus-visible,.btn:focus-visible{outline:0;border-color:var(--ink);box-shadow:0 0 0 4px rgba(248,210,74,.45)}
+textarea{min-height:96px;resize:vertical}
+label{font-weight:600;font-size:14px;display:grid;gap:6px}label small{font-weight:400;color:var(--muted)}
+.sec{background:#fff;border:1px solid var(--line);border-radius:var(--r);margin-top:14px;box-shadow:0 6px 18px -14px rgba(11,47,29,.4)}
+.sec>summary{cursor:pointer;list-style:none;padding:16px 20px;font:700 18px var(--serif);display:flex;align-items:center;gap:12px}
+.sec>summary::-webkit-details-marker{display:none}
+.sec>summary::after{content:"";margin-left:auto;width:10px;height:10px;border-right:2px solid var(--ink);border-bottom:2px solid var(--ink);transform:rotate(45deg);transition:transform .2s}
+.sec[open]>summary::after{transform:rotate(-135deg)}
+.sec>summary small{font:500 13.5px var(--sans);color:var(--muted)}
+.sb{padding:4px 20px 20px;display:grid;gap:14px}
+.g2{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.hint{font-size:13.5px;color:var(--muted)}
+.logo-box{display:flex;gap:18px;align-items:center;flex-wrap:wrap;background:var(--sand);border-radius:14px;padding:14px}
+.logo-prev{width:120px;height:100px;background:#fff center/contain no-repeat;border-radius:12px;border:1px solid var(--line)}
+.rowi{display:grid;gap:10px;background:#fffdf3;border:1px solid var(--line);border-radius:14px;padding:14px}
+.rowi .top{display:flex;gap:8px;align-items:center;justify-content:space-between}
+.rowi .top b{font-size:13px;color:var(--muted);letter-spacing:.05em;text-transform:uppercase}
+.mods{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:10px}
+.mod{display:flex;gap:12px;align-items:flex-start;border:1.5px solid var(--line);border-radius:14px;padding:12px 14px;background:#fff;cursor:pointer;font-weight:400}
+.mod input{width:20px;height:20px;margin-top:3px;accent-color:var(--green);flex:none;padding:0}
+.mod b{display:block;font-size:15px}.mod span{font-size:13px;color:var(--muted)}
+.banner{background:#fff7d6;border:1px solid #ecd67a;border-radius:var(--r);padding:14px 18px;margin-top:18px;display:flex;gap:12px;flex-wrap:wrap;align-items:center}
+.banner span{flex:1;min-width:200px}
+.how{background:#fff;border:1px solid var(--line);border-radius:var(--r);padding:4px 20px;margin-top:26px}
+.how summary{cursor:pointer;font-weight:700;padding:14px 0}
+.how ol{padding:0 0 14px 20px;color:#26402f}.how li{margin-bottom:6px}
+.toast{position:fixed;left:50%;bottom:calc(20px + env(safe-area-inset-bottom));transform:translate(-50%,30px);background:var(--ink);color:#fff;border-radius:999px;padding:12px 22px;font-weight:600;opacity:0;pointer-events:none;transition:.3s;z-index:60;max-width:calc(100vw - 32px)}
+.toast.on{opacity:1;transform:translate(-50%,0)}
+@media (max-width:620px){.g2{grid-template-columns:1fr}}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+.bar{display:flex;gap:10px;flex-wrap:wrap;margin:22px 0 14px}.bar .grow{flex:1;min-width:200px}
+.list{display:grid;gap:12px}
+.card{background:#fff;border:1px solid var(--line);border-left:4px solid var(--gold);border-radius:var(--r);padding:14px 18px;display:grid;gap:6px;box-shadow:0 6px 18px -14px rgba(11,47,29,.4)}
+.card .cd{font:700 12.5px var(--sans);letter-spacing:.05em;color:var(--green)}
+.card h3{font:700 18px/1.3 var(--serif)}
+.card .m{display:flex;gap:6px;flex-wrap:wrap}.card .m i{font-style:normal;font-size:12.5px;font-weight:600;background:var(--sand);border-radius:999px;padding:2px 10px;color:#234a31}
+.act{display:flex;gap:8px;flex-wrap:wrap;margin-top:4px}
+.empty{background:#fff;border:1.5px dashed var(--line);border-radius:var(--r);padding:36px 20px;text-align:center;color:var(--muted)}
+dialog{border:0;border-radius:22px;padding:0;width:min(820px,calc(100vw - 24px));max-height:calc(100dvh - 24px);box-shadow:0 30px 80px -20px rgba(11,47,29,.6);color:var(--ink)}
+dialog::backdrop{background:rgba(11,47,29,.55);backdrop-filter:blur(3px)}
+.fh{background:var(--ink);color:#fff;padding:16px 24px;font:700 20px var(--serif)}
+.fb{padding:18px 24px;display:grid;gap:14px;overflow:auto;max-height:calc(100dvh - 180px)}
+.ff{display:flex;gap:10px;justify-content:flex-end;padding:14px 24px;border-top:1px solid var(--line);background:var(--sand);align-items:center;flex-wrap:wrap}
+.ff .er{color:var(--red);font-weight:600;font-size:14px;margin-right:auto}
+.g3{display:grid;grid-template-columns:1fr 1fr 1fr;gap:12px}
+.s{border:1px solid var(--line);border-radius:14px;padding:12px;background:#fffdf3;display:grid;gap:8px}
+.s .top{display:flex;gap:8px;align-items:center}.s .top select{width:150px;flex:none}.s textarea{min-height:110px;font:14px/1.5 ui-monospace,Menlo,Consolas,monospace}
+@media (max-width:620px){.g3{grid-template-columns:1fr}.s .top{flex-wrap:wrap}.s .top select{width:100%}}
+</style>
+</head>
+<body>
+<header><div class="wrap"><a class="menu-admin" href="admin.html">&larr; Menu admin</a><br><span class="tag">Khusus pengelola</span><h1>Editor SOP</h1><p>Tulis dan ubah dokumen SOP. Setelah selesai, unduh <b>sop-data.js</b> lalu unggah ke GitHub. Nyalakan menu <b>Pusat SOP</b> di Pengaturan Situs agar tampil di beranda.</p></div></header>
+<div class="status" id="status" role="status"><div class="wrap"><i class="dot"></i><span id="stxt"></span><span style="flex:1"></span><button class="btn gold sm" id="dl" type="button">Unduh sop-data.js</button></div></div>
+<main class="wrap">
+  <div class="banner" id="draft" hidden><span>Ada draf yang belum diterbitkan dari sesi sebelumnya di perangkat ini.</span><button class="btn sm dark" id="draft-ok" type="button">Pulihkan draf</button><button class="btn sm" id="draft-no" type="button">Buang</button></div>
+  <div class="bar"><input class="grow" id="q" type="search" placeholder="Cari kode, judul, atau pemilik" aria-label="Cari SOP"><button class="btn dark" id="add" type="button">+ SOP baru</button><button class="btn" id="imp" type="button">Impor sop-data.js</button><input type="file" id="file" accept=".js,.json,text/javascript" hidden></div>
+  <div class="list" id="list"></div>
+  <p style="text-align:center;margin-top:14px"><button class="btn sm" id="more" type="button" hidden>Tampilkan lebih banyak</button></p>
+  <details class="how" open><summary>Cara menulis isi bagian</summary><ol>
+    <li><b>Paragraf</b>: ketik biasa. Pisahkan paragraf dengan satu baris kosong.</li>
+    <li><b>Daftar poin</b>: awali tiap baris dengan <code>- </code>.</li>
+    <li><b>Tabel</b>: tiap baris diawali dan diakhiri <code>|</code>, kolom dipisah <code>|</code>. Baris pertama adalah judul kolom. Contoh: <code>| No | Langkah | Pelaksana |</code>. Kolom bernama <b>Pelaksana</b> dipakai untuk mengaitkan SOP ke bagian yang terlibat.</li>
+    <li><b>Catatan</b>: awali baris dengan <code>Catatan:</code>. <b>Diagram alir ringkas</b>: awali baris dengan <code>Alur:</code> dan pisahkan langkah dengan tanda panah <code>→</code>.</li>
+    <li>Kode SOP berformat <code>SOP-ABC-001</code>. Menulis kode SOP lain di dalam teks otomatis menjadi tautan.</li></ol></details>
+  <details class="how"><summary>Cara menerbitkan perubahan ke situs</summary><ol>
+    <li>Tekan <b>Unduh sop-data.js</b>, unggah ke GitHub dan timpa file lama, lalu Commit.</li><li>Tunggu satu sampai lima menit.</li></ol></details>
+  <p style="margin-top:20px"><button class="btn red sm" id="reset" type="button">Kembalikan ke versi yang sedang tayang</button></p>
+</main>
+<dialog id="dlg"><form id="form" method="dialog"><div class="fh" id="ftitle">SOP</div><div class="fb">
+  <div class="g3"><label>Kode<input id="f-c" maxlength="16" placeholder="SOP-ABC-001" autocomplete="off"></label><label>Kelompok<input id="f-g" list="gl" maxlength="80" placeholder="mis. Keuangan"></label><label>Revisi<input id="f-r" maxlength="8" value="00"></label></div>
+  <datalist id="gl"></datalist><datalist id="ol"></datalist>
+  <label>Judul SOP<input id="f-t" maxlength="160"></label>
+  <div class="g2"><label>Pemilik proses<input id="f-o" list="ol" maxlength="120" placeholder="mis. Bendahara"></label><label>Status<input id="f-st" maxlength="60" value="Draf"></label></div>
+  <div class="g2"><label>Penyusun<input id="f-m1" maxlength="120"></label><label>Pemeriksa<input id="f-m2" maxlength="120"></label></div>
+  <div class="g2"><label>Pengesah<input id="f-m3" maxlength="120"></label><label>Tanggal berlaku<input id="f-m4" maxlength="60" placeholder="Diisi setelah disahkan"></label></div>
+  <div id="secs" style="display:grid;gap:10px"></div>
+  <div><button type="button" class="btn sm dark" id="sadd">+ Tambah bagian</button></div>
+</div><div class="ff"><span class="er" id="err" role="alert"></span><button type="button" class="btn" id="cancel">Batal</button><button type="submit" class="btn gold">Simpan SOP</button></div></form></dialog>
+<div class="toast" id="toast" role="status"></div>
+<script src="anggota.js"></script>
+<script src="sop-data.js"></script>
+<script>
+(function(){
+  "use strict";
+  var KEY = "hapia-sop-draft-v1", PAGE = 40;
+  function $(id){ return document.getElementById(id); }
+  function esc(t){ return String(t == null ? "" : t).replace(/[&<>"]/g, function(c){ return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]; }); }
+  function copy(o){ return JSON.parse(JSON.stringify(o)); }
+  var SITE = Array.isArray(window.SOP_DATA) ? copy(window.SOP_DATA) : [], D = copy(SITE), downloaded = false, tT, shown = PAGE, q = "", editIdx = -2, SEC = [];
+
+  /* ---- blok <-> teks ---- */
+  function cells(line){ var s = line.trim().replace(/^\|/, "").replace(/\|$/, ""), out = [], cur = ""; for (var i = 0; i < s.length; i++){ if (s[i] === "\\" && s[i + 1] === "|"){ cur += "|"; i++; } else if (s[i] === "|"){ out.push(cur.trim()); cur = ""; } else cur += s[i]; } out.push(cur.trim()); return out; }
+  function cell(t){ return String(t == null ? "" : t).replace(/\|/g, "\\|").replace(/\s*\n\s*/g, " "); }
+  function parse(text){
+    var out = [], chunks = String(text || "").replace(/\r/g, "").split(/\n\s*\n/);
+    chunks.forEach(function(ch){
+      var lines = ch.split("\n").map(function(l){ return l.replace(/\s+$/, ""); }).filter(function(l){ return l.trim(); });
+      var i = 0;
+      while (i < lines.length){
+        var l = lines[i];
+        if (/^\s*-\s+/.test(l)){ var ul = []; while (i < lines.length && /^\s*-\s+/.test(lines[i])){ ul.push(lines[i].replace(/^\s*-\s+/, "").trim()); i++; } out.push({ul: ul}); }
+        else if (/^\s*\|/.test(l)){ var rows = []; while (i < lines.length && /^\s*\|/.test(lines[i])){ rows.push(cells(lines[i])); i++; } var h = rows.shift(); out.push({tb: {h: h, r: rows.map(function(r){ while (r.length < h.length) r.push(""); return r.slice(0, h.length); })}}); }
+        else if (/^Catatan:/.test(l.trim())){ out.push({note: l.trim()}); i++; }
+        else if (/^Alur:/.test(l.trim())){ out.push({flow: l.trim().replace(/^Alur:\s*/, "")}); i++; }
+        else { var p = [l.trim()]; i++; while (i < lines.length && !/^\s*(-\s+|\||Catatan:|Alur:)/.test(lines[i])){ p.push(lines[i].trim()); i++; } out.push({p: p.join(" ")}); }
+      }
+    });
+    return out;
+  }
+  function ser(blocks){
+    return (blocks || []).map(function(b){
+      if (b.p != null) return b.p;
+      if (b.ul) return b.ul.map(function(x){ return "- " + x; }).join("\n");
+      if (b.tb) return ["| " + b.tb.h.map(cell).join(" | ") + " |"].concat(b.tb.r.map(function(r){ return "| " + r.map(cell).join(" | ") + " |"; })).join("\n");
+      if (b.note != null) return b.note;
+      if (b.flow != null) return "Alur: " + b.flow;
+      return "";
+    }).filter(Boolean).join("\n\n");
+  }
+  var TEMPLATE = [["B","Tujuan",""],["B","Ruang lingkup",""],["B","Dasar acuan",""],["B","Definisi istilah","| Istilah | Pengertian |\n| | |"],["B","Ketentuan pokok",""],["B","Prosedur pelaksanaan","| No | Langkah | Pelaksana | Waktu | Keluaran |\n| 1 | | | | |"],["B","Dokumen keluaran dan arsip",""],["C","Diagram alir ringkas","Alur: Mulai → Langkah 1 → Langkah 2 → Selesai"],["C","Riwayat perubahan","| Revisi | Tanggal | Perubahan |\n| 00 | | Dokumen pertama |"]];
+
+  /* ---- daftar ---- */
+  function status(){
+    var d = JSON.stringify(D) !== JSON.stringify(SITE), st = $("status"); st.className = "status" + (d ? (downloaded ? " done" : " dirty") : "");
+    $("stxt").innerHTML = !d ? "Sama dengan versi di situs. <b>" + D.length + " SOP</b>." : downloaded ? "<b>File sudah diunduh.</b> Tinggal unggah ke GitHub." : "<b>Ada perubahan belum diterbitkan.</b> " + D.length + " SOP.";
+  }
+  function save(){ try { localStorage.setItem(KEY, JSON.stringify(D)); } catch (e) { if (!save.w){ save.w = 1; toast("Draf terlalu besar untuk disimpan otomatis. Unduh file sebelum menutup halaman."); } } }
+  function touch(){ downloaded = false; save(); render(); }
+  function toast(m){ var t = $("toast"); t.textContent = m; t.classList.add("on"); clearTimeout(tT); tT = setTimeout(function(){ t.classList.remove("on"); }, 3200); }
+  function render(){
+    var s = q.toLowerCase(), idx = [];
+    D.forEach(function(x, i){ if (!s || (x.c + " " + x.t + " " + x.o + " " + x.g).toLowerCase().indexOf(s) >= 0) idx.push(i); });
+    var h = idx.slice(0, shown).map(function(i){ var x = D[i];
+      return '<div class="card"><span class="cd">' + esc(x.c) + '</span><h3>' + esc(x.t) + '</h3><div class="m"><i>' + esc(x.g) + '</i><i>Pemilik: ' + esc(x.o) + '</i><i>Rev ' + esc(x.r) + '</i><i>' + esc(x.st) + '</i></div><div class="act"><button type="button" class="btn sm dark" data-a="edit" data-i="' + i + '">Ubah</button><button type="button" class="btn sm" data-a="dup" data-i="' + i + '">Duplikat</button><button type="button" class="btn sm red" data-a="del" data-i="' + i + '">Hapus</button></div></div>'; }).join("");
+    $("list").innerHTML = h || '<div class="empty">' + (D.length ? "Tidak ada SOP yang cocok." : "Belum ada SOP. Tekan <b>+ SOP baru</b>, atau <b>Impor sop-data.js</b> bila sudah punya file.") + '</div>';
+    $("more").hidden = idx.length <= shown;
+    var gl = {}, ol = {}; D.forEach(function(x){ gl[x.g] = 1; ol[x.o] = 1; });
+    (typeof SITUS_BAGIAN === "function" ? SITUS_BAGIAN() : []).forEach(function(b){ ol[b.n] = 1; if (b.kepala) ol[b.kepala + " " + b.n] = 1; });
+    $("gl").innerHTML = Object.keys(gl).map(function(k){ return '<option value="' + esc(k) + '">'; }).join("");
+    $("ol").innerHTML = Object.keys(ol).map(function(k){ return '<option value="' + esc(k) + '">'; }).join("");
+    status();
+  }
+  var tq; $("q").addEventListener("input", function(e){ clearTimeout(tq); tq = setTimeout(function(){ q = e.target.value.trim(); shown = PAGE; render(); }, 150); });
+  $("more").onclick = function(){ shown += PAGE; render(); };
+
+  /* ---- dialog ---- */
+  function secHTML(){
+    $("secs").innerHTML = SEC.map(function(s, i){
+      return '<div class="s"><div class="top"><select data-i="' + i + '" data-k="p" aria-label="Jenis bagian"><option value="B"' + (s.p === "B" ? " selected" : "") + '>Isi utama</option><option value="C"' + (s.p === "C" ? " selected" : "") + '>Lampiran</option></select><input data-i="' + i + '" data-k="t" value="' + esc(s.t) + '" placeholder="Judul bagian" aria-label="Judul bagian" maxlength="120"><button type="button" class="btn sm" data-a="su" data-i="' + i + '" aria-label="Naikkan">&uarr;</button><button type="button" class="btn sm" data-a="sd" data-i="' + i + '" aria-label="Turunkan">&darr;</button><button type="button" class="btn sm red" data-a="sx" data-i="' + i + '" aria-label="Hapus bagian">&times;</button></div><textarea data-i="' + i + '" data-k="x" aria-label="Isi bagian">' + esc(s.x) + '</textarea></div>';
+    }).join("");
+  }
+  function open(i){
+    editIdx = i; var x = i >= 0 ? D[i] : null, m = x ? x.m || {} : {};
+    $("ftitle").textContent = x ? "Ubah " + x.c : "SOP baru"; $("err").textContent = "";
+    $("f-c").value = x ? x.c : ""; $("f-g").value = x ? x.g : ""; $("f-r").value = x ? x.r : "00"; $("f-t").value = x ? x.t : ""; $("f-o").value = x ? x.o : ""; $("f-st").value = x ? x.st : "Draf";
+    $("f-m1").value = m.Penyusun || ""; $("f-m2").value = m.Pemeriksa || ""; $("f-m3").value = m.Pengesah || ""; $("f-m4").value = m["Tanggal berlaku"] || "";
+    SEC = x ? x.s.map(function(s){ return {p: s.p, t: s.t, x: ser(s.c)}; }) : TEMPLATE.map(function(t){ return {p: t[0], t: t[1], x: t[2]}; });
+    secHTML(); $("dlg").showModal(); $("f-c").focus();
+  }
+  $("secs").addEventListener("input", function(e){ var t = e.target, i = t.getAttribute("data-i"); if (i != null) SEC[+i][t.getAttribute("data-k")] = t.value; });
+  $("secs").addEventListener("change", function(e){ var t = e.target, i = t.getAttribute("data-i"); if (i != null && t.getAttribute("data-k") === "p") SEC[+i].p = t.value; });
+  $("secs").addEventListener("click", function(e){
+    var b = e.target.closest("[data-a]"); if (!b) return; var a = b.getAttribute("data-a"), i = +b.getAttribute("data-i");
+    if (a === "sx"){ if ((SEC[i].x || "").trim() && !confirm("Hapus bagian ini?")) return; SEC.splice(i, 1); }
+    if (a === "su" && i > 0){ var t = SEC[i]; SEC[i] = SEC[i - 1]; SEC[i - 1] = t; }
+    if (a === "sd" && i < SEC.length - 1){ var u = SEC[i]; SEC[i] = SEC[i + 1]; SEC[i + 1] = u; }
+    secHTML();
+  });
+  $("sadd").onclick = function(){ SEC.push({p: "B", t: "", x: ""}); secHTML(); var t = $("secs").querySelectorAll('input[data-k="t"]'); if (t.length) t[t.length - 1].focus(); };
+  $("f-g").addEventListener("change", function(){
+    if ($("f-c").value.trim()) return;
+    var g = this.value.trim(), pre = ""; D.forEach(function(x){ if (x.g === g && !pre) pre = x.c.split("-")[1]; });
+    if (!pre) pre = g.replace(/[^A-Za-z]/g, "").slice(0, 3).toUpperCase(); if (pre.length < 2) return;
+    var n = 1; D.forEach(function(x){ var p = x.c.split("-"); if (p[1] === pre) n = Math.max(n, (+p[2] || 0) + 1); });
+    $("f-c").value = "SOP-" + pre + "-" + ("00" + n).slice(-3);
+  });
+  $("cancel").onclick = function(){ $("dlg").close(); };
+  $("form").addEventListener("submit", function(e){
+    e.preventDefault();
+    var c = $("f-c").value.trim().toUpperCase(), er = $("err");
+    if (!/^SOP-[A-Z]{2,6}-\d{3}$/.test(c)) return er.textContent = "Kode harus berformat SOP-ABC-001.";
+    if (D.some(function(x, i){ return x.c === c && i !== editIdx; })) return er.textContent = "Kode " + c + " sudah dipakai.";
+    var t = $("f-t").value.trim(), g = $("f-g").value.trim(), o = $("f-o").value.trim();
+    if (!t) return er.textContent = "Judul wajib diisi."; if (!g) return er.textContent = "Kelompok wajib diisi."; if (!o) return er.textContent = "Pemilik proses wajib diisi.";
+    var old = editIdx >= 0 ? D[editIdx] : null, m = old ? copy(old.m || {}) : {};
+    m["Pemilik proses"] = o; [["Penyusun", "f-m1"], ["Pemeriksa", "f-m2"], ["Pengesah", "f-m3"], ["Tanggal berlaku", "f-m4"]].forEach(function(k){ var v = $(k[1]).value.trim(); if (v) m[k[0]] = v; else delete m[k[0]]; });
+    var nb = 0, nc = 0, secs = SEC.filter(function(s){ return s.t.trim() || s.x.trim(); }).sort(function(a, b){ return (a.p === "C") - (b.p === "C"); }).map(function(s){
+      var n = s.p === "C" ? ++nc : ++nb; return {p: s.p === "C" ? "C" : "B", n: n, t: s.t.trim() || "Bagian " + n, c: parse(s.x)};
+    });
+    var doc = {c: c, g: g, t: t, o: o, r: $("f-r").value.trim() || "00", st: $("f-st").value.trim() || "Draf", m: m};
+    if (old && old.pg) doc.pg = old.pg; doc.s = secs;
+    if (editIdx >= 0) D[editIdx] = doc; else D.push(doc);
+    $("dlg").close(); touch(); toast("SOP disimpan: " + c + ".");
+  });
+  $("list").addEventListener("click", function(e){
+    var b = e.target.closest("[data-a]"); if (!b) return; var a = b.getAttribute("data-a"), i = +b.getAttribute("data-i");
+    if (a === "edit") open(i);
+    if (a === "dup"){ var n = copy(D[i]), p = n.c.split("-"), mx = 0; D.forEach(function(x){ var r = x.c.split("-"); if (r[1] === p[1]) mx = Math.max(mx, +r[2] || 0); }); n.c = "SOP-" + p[1] + "-" + ("00" + (mx + 1)).slice(-3); n.t += " (salinan)"; delete n.pg; D.splice(i + 1, 0, n); touch(); toast("Disalin sebagai " + n.c + "."); }
+    if (a === "del"){ if (!confirm("Hapus " + D[i].c + " " + D[i].t + "?")) return; D.splice(i, 1); touch(); toast("SOP dihapus."); }
+  });
+  $("add").onclick = function(){ open(-1); };
+
+  /* ---- keluaran, impor, reset ---- */
+  function order(){
+    var go = []; D.forEach(function(x){ if (go.indexOf(x.g) < 0) go.push(x.g); });
+    return D.slice().sort(function(a, b){ return go.indexOf(a.g) - go.indexOf(b.g) || a.c.localeCompare(b.c); });
+  }
+  $("dl").onclick = function(){
+    var txt = "/* sop-data.js: dokumen SOP " + ((window.SITUS && SITUS.nama) || "") + ".\n   Jangan diedit manual. Gunakan admin-sop.html, lalu unduh file ini dan unggah ke GitHub.\n   Terakhir dibuat: " + new Date().toLocaleString("id-ID") + " */\nwindow.SOP_DATA=" + JSON.stringify(order()) + ";\n";
+    var blob = new Blob([txt], {type: "text/javascript"}), a = document.createElement("a");
+    a.href = URL.createObjectURL(blob); a.download = "sop-data.js"; document.body.appendChild(a); a.click(); a.remove();
+    setTimeout(function(){ URL.revokeObjectURL(a.href); }, 2000); downloaded = true; status(); toast("sop-data.js diunduh. Sekarang unggah ke GitHub.");
+  };
+  $("imp").onclick = function(){ $("file").click(); };
+  $("file").addEventListener("change", function(e){
+    var f = e.target.files[0]; if (!f) return; var r = new FileReader();
+    r.onload = function(){
+      try { var t = String(r.result), arr = JSON.parse(t.slice(t.indexOf("["), t.lastIndexOf("]") + 1));
+        if (!Array.isArray(arr) || !arr.every(function(x){ return x && x.c && x.t && Array.isArray(x.s); })) throw 0;
+        D = arr; shown = PAGE; touch(); toast("File dimuat: " + D.length + " SOP.");
+      } catch (x) { alert("Format file tidak dikenali. Gunakan sop-data.js yang dibuat oleh editor ini."); }
+    };
+    r.readAsText(f); e.target.value = "";
+  });
+  $("reset").onclick = function(){ if (!confirm("Kembalikan semua SOP ke versi yang sedang tayang di situs? Perubahanmu akan hilang.")) return; D = copy(SITE); downloaded = false; try { localStorage.removeItem(KEY); } catch (e) {} render(); toast("Dikembalikan ke versi situs."); };
+  try {
+    var dr = JSON.parse(localStorage.getItem(KEY) || "null");
+    if (Array.isArray(dr) && JSON.stringify(dr) !== JSON.stringify(SITE)){
+      $("draft").hidden = false;
+      $("draft-ok").onclick = function(){ D = dr; $("draft").hidden = true; render(); };
+      $("draft-no").onclick = function(){ $("draft").hidden = true; try { localStorage.removeItem(KEY); } catch (e) {} };
+    }
+  } catch (e) {}
+  window.addEventListener("beforeunload", function(e){ if (JSON.stringify(D) !== JSON.stringify(SITE) && !downloaded){ e.preventDefault(); e.returnValue = ""; } });
+  render();
+  window.__sopAdmin = {parse: parse, ser: ser};
+})();
+</script>
+</body>
+</html>

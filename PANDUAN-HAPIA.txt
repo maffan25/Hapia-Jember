@@ -1,0 +1,52 @@
+PANDUAN SITUS HAPIA
+===================
+
+1. PRINSIP KERJA
+Situs ini statis (HTML/CSS/JS). Semua isi diatur lewat halaman admin. Setelah selesai mengubah,
+kamu UNDUH file data, UNGGAH ke GitHub (timpa file lama), tunggu 1-5 menit. Setelah itu SEMUA orang
+yang membuka situs melihat isi yang sama.
+
+2. MENERBITKAN DI GITHUB PAGES
+- Buat repositori baru di GitHub, unggah SEMUA isi folder ini (bukan zip-nya).
+- Settings > Pages > Source: Deploy from branch, branch main, folder /root. Simpan.
+- Situs tayang di https://NAMAAKUN.github.io/NAMAREPO/
+
+3. HALAMAN ADMIN (buka admin.html)
+admin-situs.html      Pengaturan Situs: nama, logo, teks beranda, profil/visi/misi, program, kontak,
+                      sosmed, footer, dan MENU yang ditampilkan.  -> unduh situs-data.js
+admin-anggota.html    Pimpinan inti, kelompok (bebas namanya: Divisi, Bidang, dst), unit, anggota.
+                                                                    -> unduh anggota.js
+admin-kalender.html   Agenda kegiatan                               -> unduh events.js
+admin-pengumuman.html Teks berjalan "Info terbaru"                  -> unduh pengumuman.js
+admin-sop.html        Dokumen SOP                                   -> unduh sop-data.js
+admin-panduan.html    Buku panduan (PDF)                            -> unduh panduan-data.js
+admin-corner.html     Corner: event, absensi, soal                  -> unduh corner-data.js
+admin-asta.html       Pengaturan asisten AI                         -> unduh asta-data.js
+admin-rapot.html      Rapot kinerja bulanan
+
+Tombol "Pratinjau" di Pengaturan Situs membuka beranda dengan draf yang belum diterbitkan.
+PERHATIAN: halaman admin tidak memakai kata sandi. Hanya bagikan alamatnya kepada pengelola, atau
+hapus file admin*.html dari repositori bila tidak diperlukan.
+
+4. MENU YANG AKTIF
+Aktif dari awal : Profil, Pengurus, Program, Kalender, Aspirasi, Corner.
+Mati dari awal  : Pusat SOP, Panduan, Rapot, Asisten. Nyalakan di Pengaturan Situs > Menu
+                  setelah isinya siap.
+
+5. DATA AWAL
+Semua teks bawaan hanyalah contoh netral (nama "HAPIA", visi/misi, dsb). Ganti lewat admin-situs.
+Logo diganti di Pengaturan Situs > Identitas (otomatis diperkecil).
+
+6. LAYANAN OPSIONAL (Google Apps Script)
+Aspirasi, Corner, dan Rapot memerlukan Apps Script agar data tersimpan di Google Sheet milikmu.
+Template ada di apps-script-*.gs.txt; langkahnya di PANDUAN-CORNER.txt dan PANDUAN-RAPOT.txt.
+Tempel alamat /exec ke aspirasi-config.js, corner-config.js, rapot-config.js. Sebelum diisi, form
+kirim tidak aktif dan situs tetap berjalan.
+
+7. KODE BAWAAN YANG PERLU DIGANTI
+- PIN Corner awal: 135790 (ganti lewat admin-corner).
+- Kata sandi mode uji Rapot: hapia2026 (ganti lewat admin-rapot / rapot-config.js).
+
+8. BERKAS PENTING
+index.html halaman utama | situs.js pengaturan pusat | *-data.js, anggota.js, events.js,
+pengumuman.js data yang diunggah ulang | logo.* favicon.png og-image.jpg gambar merek.

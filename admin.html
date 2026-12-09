@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow">
+<meta name="theme-color" content="#0b2f1d">
+<title>Menu Admin</title>
+<link rel="icon" type="image/png" href="favicon.png">
+<script src="situs-data.js"></script>
+<script src="situs.js"></script>
+<script>SITUS_ADMIN("Menu Admin")</script>
+<style>
+:root{--ink:#0b2f1d;--gold:#f8d24a;--cream:#fffbef;--sand:#f6efd5;--line:#e6dbb4;--muted:#5f6b62;--green:#0d6e2f;--red:#c8161d;--r:18px;--serif:Georgia,"Times New Roman",serif;--sans:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+*{box-sizing:border-box;margin:0}
+body{font:16px/1.55 var(--sans);background:var(--cream);color:var(--ink);padding-bottom:60px}
+.wrap{max-width:980px;margin:0 auto;padding:0 20px}
+header{background:var(--ink);color:#f6f3df;padding:34px 0 30px;border-bottom:4px solid var(--red)}
+.hd{display:flex;gap:18px;align-items:center}
+.sitelogo{width:74px;height:62px;flex:none;background:center/contain no-repeat;filter:drop-shadow(0 4px 8px rgba(0,0,0,.4))}
+header h1{font:700 clamp(26px,5vw,36px)/1.15 var(--serif);color:#fff}
+header p{color:#d3e8d9;margin-top:6px;max-width:620px}
+.tag{display:inline-block;background:var(--gold);color:var(--ink);font-weight:700;font-size:12.5px;border-radius:999px;padding:3px 12px;margin-bottom:10px}
+h2{font:700 13px var(--sans);letter-spacing:.08em;text-transform:uppercase;color:var(--green);margin:32px 0 12px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:14px}
+.card{display:flex;flex-direction:column;gap:6px;background:#fff;border:1px solid var(--line);border-top:4px solid var(--gold);border-radius:var(--r);padding:18px 20px;text-decoration:none;color:inherit;box-shadow:0 8px 22px -16px rgba(11,47,29,.45);transition:transform .2s,box-shadow .2s}
+.card:hover,.card:focus-visible{transform:translateY(-3px);box-shadow:0 16px 30px -16px rgba(11,47,29,.5);outline:0;border-top-color:var(--red)}
+.card b{font:700 18px var(--serif)}.card span{font-size:14.5px;color:var(--muted)}.card em{font-style:normal;font-size:12.5px;font-weight:700;color:var(--green);margin-top:auto;padding-top:8px}
+.box{background:#fff;border:1px solid var(--line);border-radius:var(--r);padding:6px 20px;margin-top:30px}
+.box summary{cursor:pointer;font-weight:700;padding:14px 0}.box ol,.box ul{padding:0 0 14px 20px;color:#26402f}.box li{margin-bottom:6px}
+a.view{display:inline-flex;margin-top:18px;color:#fff;font-weight:600}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+<header><div class="wrap"><div class="hd"><span class="sitelogo" role="img" aria-label="Logo"></span><div><span class="tag">Khusus pengelola</span><h1>Menu Admin <span data-nama="{nama}"></span></h1><p>Semua isi situs diatur dari sini. Hasil setiap editor berupa satu file yang kamu unggah ke GitHub, lalu semua pengunjung melihat isi yang sama.</p><a class="view" href="index.html">&larr; Lihat situs</a></div></div></div></header>
+<main class="wrap">
+  <h2>Isi utama situs</h2>
+  <div class="grid">
+    <a class="card" href="admin-situs.html"><b>Pengaturan Situs</b><span>Nama, logo, teks beranda, visi dan misi, program kerja, kontak, footer, dan menu yang tampil.</span><em>situs-data.js</em></a>
+    <a class="card" href="admin-anggota.html"><b>Pengurus dan Anggota</b><span>Pimpinan inti, kelompok dan unit kerja, nama, foto, dan identitas.</span><em>anggota.js dan foto.zip</em></a>
+    <a class="card" href="admin-kalender.html"><b>Kalender Kegiatan</b><span>Tambah, ubah, dan hapus agenda yang tampil di kalender beranda.</span><em>events.js</em></a>
+    <a class="card" href="admin-pengumuman.html"><b>Pengumuman</b><span>Teks berjalan "Info terbaru" di bawah menu.</span><em>pengumuman.js</em></a>
+  </div>
+  <h2>Layanan dan dokumen</h2>
+  <div class="grid">
+    <a class="card" href="admin-corner.html"><b>Corner</b><span>Corner tiap bagian, menu, event, absensi, dan pertanyaan penilaian.</span><em>corner-data.js</em></a>
+    <a class="card" href="admin-sop.html"><b>Pusat SOP</b><span>Tulis dan ubah dokumen SOP.</span><em>sop-data.js</em></a>
+    <a class="card" href="admin-panduan.html"><b>Buku Panduan</b><span>Baca isi PDF panduan agar bisa dijawab asisten AI.</span><em>panduan-data.js</em></a>
+    <a class="card" href="admin-asta.html"><b>Asisten AI</b><span>Acuan tambahan, aturan, dan jawaban bila asisten belum tahu.</span><em>asta-data.js</em></a>
+    <a class="card" href="admin-rapot.html"><b>Rapot Kinerja</b><span>Periode penilaian, barcode, nilai, dan grafik.</span><em>Google Apps Script</em></a>
+  </div>
+  <details class="box" open><summary>Urutan kerja yang disarankan</summary><ol>
+    <li>Buka <b>Pengaturan Situs</b>: isi nama lengkap, visi, misi, kontak, dan unggah logo bila perlu.</li>
+    <li>Buka <b>Pengurus dan Anggota</b>: buat kelompok dan unit, lalu isi nama pengurus.</li>
+    <li>Isi <b>Kalender</b> dan <b>Pengumuman</b>.</li>
+    <li>Nyalakan <b>Corner</b>, <b>SOP</b>, <b>Panduan</b>, <b>Rapot</b>, dan <b>Asisten</b> di Pengaturan Situs setelah isinya siap.</li>
+    <li>Setiap editor mengunduh satu file. Unggah file itu ke GitHub (timpa yang lama), lalu tunggu satu sampai lima menit.</li></ol></details>
+  <details class="box"><summary>Penting</summary><ul>
+    <li>Halaman admin tidak memakai kata sandi, karena situs ini statis. Perubahan baru tayang setelah file diunggah ke GitHub, jadi hanya orang yang punya akses ke repositori yang bisa mengubah isi situs.</li>
+    <li>Draf tersimpan otomatis di peramban perangkat ini, tetapi tidak dibagikan ke perangkat lain sebelum file diunggah.</li></ul></details>
+</main>
+</body>
+</html>
