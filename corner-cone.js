@@ -21,7 +21,7 @@
   var BANDS = "linear-gradient(180deg,#f6c928 0 19%,#fffdf3 19% 37%,#f6c928 37% 54%,#fffdf3 54% 66%,#f6c928 66% 100%)";
   var shadeBg = function (base) {
     return "linear-gradient(rgba(255,255,255,var(--hl,0)),rgba(255,255,255,var(--hl,0)))," +
-           "linear-gradient(rgba(4,24,13,var(--dk,0)),rgba(4,24,13,var(--dk,0)))," + base;
+           "linear-gradient(rgba(20,16,8,var(--dk,0)),rgba(20,16,8,var(--dk,0)))," + base;
   };
 
   function el(cls, css, parent) {
@@ -42,7 +42,7 @@
   /* alas: segi delapan (8 sisi + tutup atas) */
   for (var k = 0; k < 8; k++) {
     var f = el("cn-bs", "width:" + SIDE + "px;height:" + T + "px;margin-left:" + (-SIDE / 2) + "px;margin-top:" + (-T) + "px;transform:rotateY(" + (k * 45) + "deg) translateZ(" + A + "px);" +
-      "background:" + shadeBg("linear-gradient(180deg,#f8d24a 0 13%,#0b2f1d 13% 66%,#0f7a35 66% 78%,#0b2f1d 78%)"), world);
+      "background:" + shadeBg("linear-gradient(180deg,#e3c67f 0 13%,#2a2010 13% 66%,#634d26 66% 78%,#2a2010 78%)"), world);
     parts.push({ el: f, theta: k * 45, slope: 0 });
   }
   var topFace = el("cn-bt", "width:" + (2 * A) + "px;height:" + (2 * A) + "px;margin:" + (-A) + "px 0 0 " + (-A) + "px;transform:translateY(" + (-T) + "px) rotateX(90deg);clip-path:polygon(" +

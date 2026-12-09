@@ -135,7 +135,7 @@
     return '<p class="sp-crumb">' + list.map(function (c, i) { return c[1] && i < list.length - 1 ? '<a href="' + c[1] + '">' + esc(c[0]) + "</a>" : esc(c[0]); }).join(" / ") + "</p>";
   }
   function orbBadge(c) {
-    var t = TONES[c.warna] || TONES.zamrud || { o1: "#4cc3a3", o2: "#0f7a35", o3: "#0a2d1a", ot: "#fbe58a", oa: "#0c3921" };
+    var t = TONES[c.warna] || TONES.zamrud || { o1: "#b4935b", o2: "#634d26", o3: "#281f0f", ot: "#fbe58a", oa: "#322713" };
     return '<span class="cn-sph cn-sph-s" style="--o1:' + t.o1 + ";--o2:" + t.o2 + ";--o3:" + t.o3 + ";--ot:" + t.ot + ";--oa:" + t.oa + '" aria-hidden="true">' + window.CORNER_ORB_SVG(c.ikon || "bintang") + "</span>";
   }
   function head(c, crumb, title, lead, badge) {
@@ -242,7 +242,7 @@
     head(c, [["Beranda", "#beranda"], [CN_JUDUL(), "#corner"], [c.nama, "#corner/" + c.id], [m.judul, "#corner/" + c.id + "/" + m.id], ["Absensi", "#corner/" + c.id + "/" + m.id + "/absensi"], ["Barcode"]], "Barcode absensi", ev.judul, true);
     setTitle("Barcode " + ev.judul);
     var url = formUrl(c, ev), q = null, svg = "", err = "";
-    try { q = QR.make(url); svg = QR.svg(q, { border: 2, dark: "#0b2f1d", light: "#ffffff", label: "Barcode absensi " + ev.judul }); } catch (x) { err = "Tautan terlalu panjang untuk dibuat barcode."; }
+    try { q = QR.make(url); svg = QR.svg(q, { border: 2, dark: "#2a2010", light: "#ffffff", label: "Barcode absensi " + ev.judul }); } catch (x) { err = "Tautan terlalu panjang untuk dibuat barcode."; }
     qrState = { url: url, q: q, c: c, ev: ev };
     var st = evStatus(ev), warn = st.k === "nanti" ? "Absensi baru bisa diisi mulai " + dlong(ev.tanggal) + "." : st.k === "tutup" ? "Absensi untuk event ini sudah ditutup." : "";
     var loc = /^(file:|http:\/\/(localhost|127\.))/.test(url) ? '<p class="cn-mode" role="note"><b>Perhatian.</b> Barcode ini mengarah ke alamat lokal, sehingga tidak bisa dibuka dari ponsel lain. Buka halaman ini dari alamat situs yang sudah tayang, atau isi <code>CORNER_BASE</code> di <code>corner-config.js</code>.</p>' : "";
@@ -264,18 +264,18 @@
     if (!qrState || !qrState.q) return;
     var W = 1080, H = 1500, cv = document.createElement("canvas"); cv.width = W; cv.height = H;
     var x = cv.getContext("2d"), ev = qrState.ev;
-    x.fillStyle = "#0b2f1d"; x.fillRect(0, 0, W, H);
-    var g = x.createRadialGradient(W * 0.85, H, 50, W * 0.85, H, 900); g.addColorStop(0, "rgba(248,210,74,.28)"); g.addColorStop(1, "rgba(248,210,74,0)"); x.fillStyle = g; x.fillRect(0, 0, W, H);
-    x.textAlign = "center"; x.fillStyle = "#f8d24a"; x.font = "600 34px Georgia,serif"; x.fillText(CN_NAMA() + (window.SITUS && window.SITUS.sub ? "  |  " + window.SITUS.sub : ""), W / 2, 110);
+    x.fillStyle = "#2a2010"; x.fillRect(0, 0, W, H);
+    var g = x.createRadialGradient(W * 0.85, H, 50, W * 0.85, H, 900); g.addColorStop(0, "rgba(227,198,127,.28)"); g.addColorStop(1, "rgba(227,198,127,0)"); x.fillStyle = g; x.fillRect(0, 0, W, H);
+    x.textAlign = "center"; x.fillStyle = "#e3c67f"; x.font = "600 34px Georgia,serif"; x.fillText(CN_NAMA() + (window.SITUS && window.SITUS.sub ? "  |  " + window.SITUS.sub : ""), W / 2, 110);
     x.fillStyle = "#ffffff"; x.font = "700 64px Georgia,serif";
     var ls = wrapText(x, ev.judul, 880).slice(0, 4), y = 220; ls.forEach(function (l) { x.fillText(l, W / 2, y); y += 78; });
-    x.fillStyle = "#d3e8d9"; x.font = "500 34px sans-serif"; y += 8;
+    x.fillStyle = "#e5e0d6"; x.font = "500 34px sans-serif"; y += 8;
     x.fillText([drange(ev), ev.jam].filter(Boolean).join("  |  "), W / 2, y); y += 50; if (ev.tempat) { x.fillText(ev.tempat, W / 2, y); y += 50; }
     var s = 760, qx = (W - s) / 2, qy = Math.max(y + 40, 520), q = qrState.q, n = q.size + 4, px = s / n;
     x.fillStyle = "#fff"; x.beginPath(); if (x.roundRect) x.roundRect(qx - 36, qy - 36, s + 72, s + 72, 36); else x.rect(qx - 36, qy - 36, s + 72, s + 72); x.fill();
-    x.fillStyle = "#0b2f1d"; for (var j = 0; j < q.size; j++) for (var i = 0; i < q.size; i++) if (q.get(i, j)) x.fillRect(qx + (i + 2) * px, qy + (j + 2) * px, Math.ceil(px), Math.ceil(px));
-    x.fillStyle = "#f8d24a"; x.font = "700 52px Georgia,serif"; x.fillText("Pindai untuk absen dan menilai", W / 2, qy + s + 130);
-    x.fillStyle = "#d3e8d9"; x.font = "500 30px sans-serif"; x.fillText("Isi nama, NIM, bagian, penilaian bintang, dan komentar.", W / 2, qy + s + 180);
+    x.fillStyle = "#2a2010"; for (var j = 0; j < q.size; j++) for (var i = 0; i < q.size; i++) if (q.get(i, j)) x.fillRect(qx + (i + 2) * px, qy + (j + 2) * px, Math.ceil(px), Math.ceil(px));
+    x.fillStyle = "#e3c67f"; x.font = "700 52px Georgia,serif"; x.fillText("Pindai untuk absen dan menilai", W / 2, qy + s + 130);
+    x.fillStyle = "#e5e0d6"; x.font = "500 30px sans-serif"; x.fillText("Isi nama, NIM, bagian, penilaian bintang, dan komentar.", W / 2, qy + s + 180);
     cv.toBlob(function (b) {
       var a = document.createElement("a"); a.href = URL.createObjectURL(b); a.download = "barcode-absensi-" + ev.id + ".png";
       document.body.appendChild(a); a.click(); a.remove(); setTimeout(function () { URL.revokeObjectURL(a.href); }, 2000);

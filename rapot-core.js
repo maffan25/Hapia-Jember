@@ -123,11 +123,11 @@ R.SKALA=[
 ];
 /* Kategori memakai persen dari nilai maksimum (25) */
 R.KAT=[
-  {n:"Sangat Baik",c:"#0f7a35",min:90,r:"23–25"},{n:"Baik",c:"#4a9a5c",min:76,r:"19–22"},
+  {n:"Sangat Baik",c:"#634d26",min:90,r:"23–25"},{n:"Baik",c:"#907a54",min:76,r:"19–22"},
   {n:"Cukup",c:"#c9962c",min:60,r:"15–18"},{n:"Kurang",c:"#d9742a",min:40,r:"10–14"},
   {n:"Sangat Kurang",c:"#c8161d",min:0,r:"5–9"}
 ];
-R.VCOL=["","#c8161d","#d9742a","#c9962c","#4a9a5c","#0f7a35"];
+R.VCOL=["","#c8161d","#d9742a","#c9962c","#907a54","#634d26"];
 R.tot=function(s){return s.reduce(function(a,b){return a+b;},0);};
 R.kat=function(t){var p=t/R.MAX*100;for(var i=0;i<4;i++)if(p>=R.KAT[i].min)return R.KAT[i];return R.KAT[4];};
 /* Nilai lama (10 indikator, sebelum revisi) dan nilai bentuk "unit" tidak dipakai lagi */

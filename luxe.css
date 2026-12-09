@@ -1,0 +1,109 @@
+/* luxe.css: tema emas muda, beige, putih + efek tekan empuk. Dimuat paling akhir. */
+:root{
+  --ink:#3b2f19;--ink-2:#4a3c20;--indigo:#8a6a2a;
+  --paper:#fffdf8;--sand:#f4ecdb;--beige:#ebdfc6;--gold:#e6cb85;--gold-soft:#f3e3b4;--gold-deep:#a8842f;
+  --muted:#7a6b4e;--line:#e9dfc8;--glow:226,196,122;
+  --spring:cubic-bezier(.34,1.56,.64,1);
+  --shadow:0 1px 2px rgba(120,90,30,.07),0 14px 30px -18px rgba(120,90,30,.35);
+}
+body{background:var(--paper);color:var(--ink)}
+
+/* ---------- Respons sentuhan: tanpa jeda 300ms, tanpa highlight bawaan ---------- */
+a,button,summary,[role=button],label,.day,.chip,.leader,.mbtn{touch-action:manipulation;-webkit-tap-highlight-color:transparent}
+.pop,.lit{animation:none!important}
+
+/* ---------- Efek tekan empuk ---------- */
+.btn,.nav a,.cal-nav,.ticker-item,.menu-btn,.link-btn,.day,.unit summary,.chip,.sp-card,.sp-back,.leader,.mbtn,.pd-card,.cf-b,.pn-b,.pf-x,.pf-nav button,.cn-orb{
+  transition:transform .55s var(--spring),box-shadow .4s ease,background-color .25s,border-color .25s,color .25s;
+  transition-delay:0s!important;
+  backface-visibility:hidden;
+}
+.btn.is-down,.nav a.is-down,.cal-nav.is-down,.ticker-item.is-down,.menu-btn.is-down,.link-btn.is-down,.day.is-down,.unit summary.is-down,.chip.is-down,.sp-card.is-down,.sp-back.is-down,.leader.is-down,.mbtn.is-down,.pd-card.is-down,.cf-b.is-down,.pn-b.is-down,.pf-x.is-down,.pf-nav button.is-down,.cn-orb.is-down{
+  transform:scale(.955) translateY(1px)!important;
+  transition-duration:.14s,.14s,.2s,.2s,.2s!important;
+}
+.btn-gold.is-down{box-shadow:inset 0 3px 8px rgba(120,88,28,.38),inset 0 -1px 0 rgba(255,255,255,.5),0 2px 5px -2px rgba(150,112,40,.4)!important}
+.btn-line.is-down,.leader.is-down,.unit summary.is-down{box-shadow:inset 0 2px 8px rgba(120,88,28,.18)!important}
+.leader.is-down{transform:scale(.975) translateY(1px)!important}
+@media (hover:hover){.btn:not(.is-down):hover{transform:translateY(-1px)}}
+@media (hover:none){.btn:hover,.leader:hover{transform:none}}
+
+/* animasi muncul tidak lagi menahan transform (penyebab tombol terasa kaku) */
+.rv.in{opacity:1;animation-duration:.5s;animation-fill-mode:backwards;animation-delay:calc(var(--d,0s)*.4)}
+
+/* ---------- Tombol ---------- */
+.btn-gold{background:linear-gradient(180deg,#f6e8bb 0%,#e6cb85 55%,#d9b968 100%);color:var(--ink);border-color:rgba(168,132,47,.35);
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.85),inset 0 -2px 0 rgba(150,112,40,.18),0 10px 22px -12px rgba(150,112,40,.65),0 2px 4px rgba(150,112,40,.18)}
+.btn-gold:hover{background:linear-gradient(180deg,#f9edc9,#ebd293 55%,#dfc176)}
+.btn-line{background:#fff;border-color:#d9c28a;color:var(--ink);box-shadow:inset 0 1px 0 #fff,0 8px 18px -14px rgba(150,112,40,.5)}
+.btn-line:hover{border-color:var(--gold-deep);color:var(--ink);box-shadow:inset 0 1px 0 #fff,0 10px 22px -12px rgba(150,112,40,.55)}
+.nav a.active{background:linear-gradient(180deg,#f3e3b4,#e6cb85);box-shadow:inset 0 1px 0 rgba(255,255,255,.8)}
+
+/* ---------- Header & penanda info ---------- */
+.site-header{background:rgba(255,253,248,.97);-webkit-backdrop-filter:none;backdrop-filter:none;box-shadow:0 1px 0 #e3d3a8}
+.ticker{background:var(--beige)}
+.ticker-label{background:linear-gradient(180deg,#f3e3b4,#e0c476);color:var(--ink)}
+.ticker-label::before{background:var(--gold-deep)}
+.ticker-item::after{background:var(--gold-deep)}
+dialog::backdrop,dialog.pf::backdrop,#rp-dlg::backdrop{backdrop-filter:none!important;-webkit-backdrop-filter:none!important;background:rgba(70,52,20,.38)!important}
+
+/* ---------- Hero: terang, tekstur halus, medali logo ---------- */
+.hero{background:linear-gradient(180deg,#fffdf8 0%,#f7f0e0 70%,#f1e6cf 100%);color:var(--ink)}
+.hero::before{background:
+  radial-gradient(55% 60% at 80% 45%,rgba(230,203,133,.38),transparent 70%),
+  radial-gradient(40% 50% at 5% 0%,rgba(255,255,255,.9),transparent 70%),
+  repeating-linear-gradient(135deg,rgba(168,132,47,.05) 0 1px,transparent 1px 14px)}
+.hero-tag{color:var(--muted)}
+.hero-tag::before{background:var(--gold-deep)}
+h1,h2,.arch-title{color:var(--ink)}
+.lead{color:var(--muted)}
+.hero-grid{align-items:center;padding:88px 0 72px}
+.hero-copy{padding-bottom:0}
+.arch{background:none;border-radius:0;aspect-ratio:auto;padding:0;box-shadow:none;align-items:center;justify-content:center}
+.arch::before{display:none}
+.logo-stage{width:min(100%,380px);margin:0 auto 26px;isolation:isolate}
+/* cincin logam */
+.logo-stage::before{content:"";position:absolute;inset:0;z-index:0;border-radius:50%;
+  background:conic-gradient(from 210deg,#f7ecc7,#d9b968,#fff6d9,#c9a24a,#f3e3b4,#b8903a,#f7ecc7);
+  box-shadow:0 30px 50px -24px rgba(120,90,30,.55),0 0 0 1px rgba(168,132,47,.35)}
+/* piring dalam + garis tera halus */
+.logo-stage::after{content:"";position:absolute;inset:5.5%;z-index:0;border-radius:50%;
+  background:radial-gradient(circle at 50% 38%,#fffefb 0%,#fbf4e2 55%,#efe2c2 100%),#fff;
+  box-shadow:inset 0 0 0 1px rgba(168,132,47,.4),inset 0 0 0 7px rgba(255,255,255,.9),inset 0 0 0 8px rgba(168,132,47,.28),inset 0 10px 24px rgba(168,132,47,.18)}
+.logo-glow{display:none}
+.arch.glow-on .logo-glow{animation:none}
+.arch-logo{position:absolute;inset:15% 12%;z-index:2;width:auto;height:auto;border-radius:0;box-shadow:none;
+  background:var(--logo) center/contain no-repeat;filter:drop-shadow(0 10px 10px rgba(110,80,25,.28))}
+.arch-title{font-size:clamp(34px,4.4vw,50px);letter-spacing:.14em;color:#7d6020;padding-left:.14em}
+.arch-sub{color:var(--muted);font-weight:500;margin-top:6px}
+
+/* ---------- Statistik ---------- */
+.stats{background:var(--beige);color:var(--ink);border-top:1px solid #dccb9d}
+.stats li{border-left:1px solid #d8c791}
+.stats b{color:var(--gold-deep);text-shadow:none}
+.stats span{color:var(--muted)}
+
+/* ---------- Bagian ---------- */
+.alt{background:var(--sand)}
+.vm{border-top:1.5px solid var(--gold-deep)}
+.visi{color:var(--ink)}
+.misi li::before{background:linear-gradient(180deg,#f3e3b4,#e0c476);box-shadow:inset 0 1px 0 rgba(255,255,255,.8)}
+.leader{border-top:4px solid var(--gold);background:linear-gradient(180deg,#fff,#fffaf0)}
+.unit[open]{border-color:var(--gold-deep)}
+
+/* ---------- Footer ---------- */
+footer{background:var(--beige);color:var(--muted);border-top:1px solid #dccb9d}
+footer h4,footer b{color:var(--ink)}
+footer a:hover{color:var(--gold-deep)}
+.copy{color:var(--muted)}
+
+@media (max-width:860px){.hero-grid{padding:48px 0 48px;gap:36px}.logo-stage{width:min(82%,320px)}}
+@media (prefers-reduced-motion:reduce){*{transition-duration:.01ms!important}}
+
+/* ---------- Perbaikan lanjutan ---------- */
+.ticker{box-shadow:inset 0 -2px 0 rgba(168,132,47,.45)}
+.logo-stage{flex:none;aspect-ratio:1/1!important;height:auto;width:min(86%,380px)}
+.arch-sub{color:var(--muted)}
+.stats span,.hero-tag{color:var(--muted)}
+.av{background:linear-gradient(145deg,#f3e3b4,#d4b06a);color:#5b4518;box-shadow:inset 0 1px 0 rgba(255,255,255,.7)}
+.av.noimg{color:#5b4518}

@@ -13,11 +13,11 @@ window.CORNER_ORB = {
   bendera: '<path class="a" d="M10 6v38" stroke="var(--oa)" stroke-width="4" stroke-linecap="round"/><path class="f" d="M12 8c8-4.500 13 4.500 24 0v20c-11 4.500-16-4.500-24 0z"/>'
 };
 window.CORNER_TONES = {
-  zamrud:  { o1: "#4cc3a3", o2: "#0f7a35", o3: "#0a2d1a", ot: "#fbe58a", oa: "#0c3921" },
-  emas:    { o1: "#fff3b0", o2: "#f8d24a", o3: "#b8861f", ot: "#0b2f1d", oa: "#ffe98f" },
-  samudra: { o1: "#7ee6af", o2: "#228a53", o3: "#0c3e23", ot: "#fff6d6", oa: "#0e4628" },
+  zamrud:  { o1: "#b4935b", o2: "#634d26", o3: "#281f0f", ot: "#fbe58a", oa: "#322713" },
+  emas:    { o1: "#fff3b0", o2: "#e3c67f", o3: "#b8861f", ot: "#2a2010", oa: "#ffe98f" },
+  samudra: { o1: "#d5bb8f", o2: "#7d602f", o3: "#362914", ot: "#fff6d6", oa: "#3d2f17" },
   perunggu:{ o1: "#ecd08f", o2: "#8a6a2f", o3: "#3f2f0e", ot: "#fff6d6", oa: "#47350f" },
-  tinta:   { o1: "#65a081", o2: "#194b30", o3: "#05170d", ot: "#f8d24a", oa: "#071e12" }
+  tinta:   { o1: "#99886c", o2: "#45371f", o3: "#141008", ot: "#e3c67f", oa: "#1b150a" }
 };
 window.CORNER_ORB_SVG = function (k, cls) {
   return '<svg class="' + (cls || "cn-oi") + '" viewBox="0 0 48 48" aria-hidden="true" focusable="false">' + (window.CORNER_ORB[k] || window.CORNER_ORB.bintang) + "</svg>";

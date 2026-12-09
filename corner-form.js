@@ -29,9 +29,9 @@
       var dt = lastT ? Math.min(0.1, (ts - lastT) / 1000) : 0.033; lastT = ts;
       c.clearRect(0, 0, W, H);
       var t = ts / 1000, i, s;
-      for (i = 0; i < st.length; i++) { s = st[i]; var a = reduce ? 0.6 : 0.35 + 0.65 * (0.5 + 0.5 * Math.sin(t * s.s + s.p)); c.globalAlpha = a; c.fillStyle = i % 9 === 0 ? "#f8d24a" : "#fff"; c.beginPath(); c.arc(s.x, s.y, s.r, 0, 6.283); c.fill(); }
+      for (i = 0; i < st.length; i++) { s = st[i]; var a = reduce ? 0.6 : 0.35 + 0.65 * (0.5 + 0.5 * Math.sin(t * s.s + s.p)); c.globalAlpha = a; c.fillStyle = i % 9 === 0 ? "#e3c67f" : "#fff"; c.beginPath(); c.arc(s.x, s.y, s.r, 0, 6.283); c.fill(); }
       if (!reduce) {
-        for (i = 0; i < dust.length; i++) { s = dust[i]; s.y -= s.v * dt; s.x += Math.sin(t * 0.6 + s.p) * 0.12; if (s.y < -6) { s.y = H + 6; s.x = Math.random() * W; } c.globalAlpha = 0.16 + 0.12 * Math.sin(t + s.p); c.fillStyle = "#f8d24a"; c.beginPath(); c.arc(s.x, s.y, s.r, 0, 6.283); c.fill(); }
+        for (i = 0; i < dust.length; i++) { s = dust[i]; s.y -= s.v * dt; s.x += Math.sin(t * 0.6 + s.p) * 0.12; if (s.y < -6) { s.y = H + 6; s.x = Math.random() * W; } c.globalAlpha = 0.16 + 0.12 * Math.sin(t + s.p); c.fillStyle = "#e3c67f"; c.beginPath(); c.arc(s.x, s.y, s.r, 0, 6.283); c.fill(); }
         tNext -= dt * 1000; if (tNext < 0 && !shoot) { shoot = { x: Math.random() * W * 0.8 + W * 0.1, y: Math.random() * H * 0.35, l: 0 }; tNext = 5500 + Math.random() * 5000; }
         if (shoot) {
           shoot.l += dt * 1.05; var gx = shoot.x + shoot.l * 260, gy = shoot.y + shoot.l * 130, g = c.createLinearGradient(shoot.x + shoot.l * 160, shoot.y + shoot.l * 80, gx, gy);
@@ -52,7 +52,7 @@
     var cv = document.createElement("canvas"); cv.className = "cf-conf"; host.appendChild(cv);
     var dpr = Math.min(2, window.devicePixelRatio || 1), W = cv.clientWidth, H = cv.clientHeight; cv.width = W * dpr; cv.height = H * dpr;
     var c = cv.getContext("2d"); c.setTransform(dpr, 0, 0, dpr, 0, 0);
-    var cols = ["#f8d24a", "#ffe98a", "#fbf6e6", "#43b99a", "#1f8a45", "#ffffff"], ps = [], i;
+    var cols = ["#e3c67f", "#ffe98a", "#fbf6e6", "#aa8a52", "#7b5e2e", "#ffffff"], ps = [], i;
     for (i = 0; i < 150; i++) {
       var side = i % 2 ? 1 : -1, ang = -Math.PI / 2 + side * (0.25 + Math.random() * 0.8), sp = 9 + Math.random() * 11;
       ps.push({ x: W / 2 + side * W * 0.12, y: H * 0.62, vx: Math.cos(ang) * sp * 0.9, vy: Math.sin(ang) * sp, w: 6 + Math.random() * 7, h: 3 + Math.random() * 5, r: Math.random() * 6.28, vr: (Math.random() - 0.5) * 0.4, c: cols[i % cols.length], star: i % 7 === 0 });

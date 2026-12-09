@@ -60,21 +60,21 @@
   /* Lapisan 0: badan, pita, dan alas (statis, tidak digambar ulang saat berputar) */
   var L0 = '<svg class="cn-l cn-l0" viewBox="0 0 260 330" aria-hidden="true" focusable="false"><defs>' +
     '<clipPath id="cn-c0"><path d="' + BODY + '"/></clipPath>' +
-    '<linearGradient id="cn-gold" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffe98a"/><stop offset=".55" stop-color="#f8d24a"/><stop offset="1" stop-color="#e8b92c"/></linearGradient>' +
-    '<linearGradient id="cn-emT" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#1f8a45"/><stop offset="1" stop-color="#0c612a"/></linearGradient></defs>' +
-    '<path d="M130,222 L248,258 L130,294 L12,258Z" fill="#0c612a" stroke="#0c612a" stroke-width="8" stroke-linejoin="round"/>' +
-    '<path d="M12,262 L130,298 L130,312 L12,276Z" fill="#08391f" stroke="#08391f" stroke-width="8" stroke-linejoin="round"/>' +
-    '<path d="M248,262 L130,298 L130,312 L248,276Z" fill="#114429" stroke="#114429" stroke-width="8" stroke-linejoin="round"/>' +
+    '<linearGradient id="cn-gold" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffe98a"/><stop offset=".55" stop-color="#e3c67f"/><stop offset="1" stop-color="#e8b92c"/></linearGradient>' +
+    '<linearGradient id="cn-emT" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#7b5e2e"/><stop offset="1" stop-color="#4f3d1e"/></linearGradient></defs>' +
+    '<path d="M130,222 L248,258 L130,294 L12,258Z" fill="#4f3d1e" stroke="#4f3d1e" stroke-width="8" stroke-linejoin="round"/>' +
+    '<path d="M12,262 L130,298 L130,312 L12,276Z" fill="#2f2412" stroke="#2f2412" stroke-width="8" stroke-linejoin="round"/>' +
+    '<path d="M248,262 L130,298 L130,312 L248,276Z" fill="#3e2f17" stroke="#3e2f17" stroke-width="8" stroke-linejoin="round"/>' +
     '<path d="M130,236 L224,262 L130,288 L36,262Z" fill="url(#cn-emT)" stroke="#e8c96a" stroke-opacity=".6" stroke-width="1.2" stroke-linejoin="round"/>' +
     '<path d="' + BODY + '" fill="url(#cn-gold)"/><g clip-path="url(#cn-c0)">' +
-    '<path d="' + band(92, 114) + '" fill="#fbf6e6"/><path d="' + band(150, 198) + '" fill="#fbf6e6"/><path d="' + FOOT + '" fill="#0c612a"/></g></svg>';
+    '<path d="' + band(92, 114) + '" fill="#fbf6e6"/><path d="' + band(150, 198) + '" fill="#fbf6e6"/><path d="' + FOOT + '" fill="#4f3d1e"/></g></svg>';
 
   /* Lapisan 2: bayangan dan kilau tetap (di atas hiasan, jadi hiasan terlihat melengkung) */
   var L2 = '<svg class="cn-l cn-l2" viewBox="0 0 260 330" aria-hidden="true" focusable="false"><defs>' +
     '<clipPath id="cn-c2"><path d="' + BODY + '"/></clipPath>' +
     '<linearGradient id="cn-shade" gradientUnits="userSpaceOnUse" x1="38" y1="0" x2="222" y2="0">' +
-    '<stop offset="0" stop-color="#04180d" stop-opacity=".55"/><stop offset=".16" stop-color="#04180d" stop-opacity=".16"/><stop offset=".34" stop-color="#fff" stop-opacity=".30"/><stop offset=".48" stop-color="#fff" stop-opacity="0"/><stop offset=".78" stop-color="#04180d" stop-opacity=".24"/><stop offset="1" stop-color="#04180d" stop-opacity=".58"/></linearGradient>' +
-    '<linearGradient id="cn-amb" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff" stop-opacity=".16"/><stop offset=".7" stop-color="#fff" stop-opacity="0"/><stop offset="1" stop-color="#04180d" stop-opacity=".28"/></linearGradient>' +
+    '<stop offset="0" stop-color="#141008" stop-opacity=".55"/><stop offset=".16" stop-color="#141008" stop-opacity=".16"/><stop offset=".34" stop-color="#fff" stop-opacity=".30"/><stop offset=".48" stop-color="#fff" stop-opacity="0"/><stop offset=".78" stop-color="#141008" stop-opacity=".24"/><stop offset="1" stop-color="#141008" stop-opacity=".58"/></linearGradient>' +
+    '<linearGradient id="cn-amb" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff" stop-opacity=".16"/><stop offset=".7" stop-color="#fff" stop-opacity="0"/><stop offset="1" stop-color="#141008" stop-opacity=".28"/></linearGradient>' +
     '<filter id="cn-blur" x="-30%" y="-5%" width="160%" height="110%"><feGaussianBlur stdDeviation="2.2"/></filter></defs>' +
     '<g clip-path="url(#cn-c2)"><rect x="30" y="10" width="200" height="270" fill="url(#cn-shade)"/><rect x="30" y="10" width="200" height="270" fill="url(#cn-amb)"/>' +
     '<path d="M101,52 L86,236" stroke="#fff" stroke-opacity=".34" stroke-width="5" stroke-linecap="round" filter="url(#cn-blur)"/></g>' +
