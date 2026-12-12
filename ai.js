@@ -16,6 +16,9 @@
   var DATA = Array.isArray(window.SOP_DATA) ? window.SOP_DATA : [], BY = {};
   DATA.forEach(function (s) { BY[s.c] = s; });
   var $ = function (id) { return document.getElementById(id); };
+  /* Ikon ASTA: dua balon chat 3D (kuning + putih) yang bergerak. Gradien dipakai bersama lewat satu <svg> tersembunyi. */
+  var BUB = '<svg class="asta-svg" viewBox="0 0 236 180" aria-hidden="true" focusable="false"><g class="bW" transform="translate(16 0)"><path d="M142 112C142 90 158 74 180 74C202 74 217 90 217 112C217 127 210 138 199 145L204 165C195 163 187 158 180 153C178 153 176 153 174 153C155 153 142 135 142 112Z" fill="url(#as-w)"/><path d="M150 100C152 86 164 79 178 79" fill="none" stroke="#fff" stroke-width="4" stroke-linecap="round" opacity=".9"/><path d="M199 145L204 165C195 163 187 158 180 153" fill="none" stroke="#cfc7b8" stroke-width="2" stroke-linecap="round" opacity=".6"/><g class="q"><path d="M164 100C164 90 171 84 181 84C191 84 198 90 198 98C198 108 188 110 184 117C182.500 119.500 182.500 122 182.500 125" fill="none" stroke="url(#as-gl)" stroke-width="11.500" stroke-linecap="round" stroke-linejoin="round"/><path d="M167 98C168 91 173 87 180 87" fill="none" stroke="#6bc277" stroke-width="2.600" stroke-linecap="round" opacity=".75"/><circle cx="182.500" cy="141" r="7.500" fill="url(#as-g)"/><ellipse cx="180" cy="138.500" rx="2.600" ry="1.800" fill="#fff" opacity=".4"/></g></g><g class="bY"><path d="M30 84C30 48 62 26 98 26C136 26 164 50 164 84C164 118 136 140 98 140C90 140 82 139 75 137C63 148 47 156 30 158C38 148 44 139 46 130C36 119 30 102 30 84Z" fill="url(#as-y)"/><path d="M30 100C34 124 56 140 98 140C136 140 160 122 164 96C158 120 134 134 98 134C60 134 38 122 30 100Z" fill="#e59d00" opacity=".35"/><path d="M46 66C52 44 74 33 100 33C118 33 134 38 146 48" fill="none" stroke="url(#as-yr)" stroke-width="7" stroke-linecap="round"/><path d="M36 146C46 142 54 136 60 128" fill="none" stroke="#fff3a0" stroke-width="3" stroke-linecap="round" opacity=".8"/><g class="ds"><g class="d d1"><circle cx="67" cy="86" r="12.500" fill="#7a5a00" opacity=".18" transform="translate(0 2.500)"/><circle cx="67" cy="84" r="12.500" fill="url(#as-g)"/><ellipse cx="63" cy="79" rx="4.200" ry="2.800" fill="#fff" opacity=".35"/></g><g class="d d2"><circle cx="99" cy="86" r="12.500" fill="#7a5a00" opacity=".18" transform="translate(0 2.500)"/><circle cx="99" cy="84" r="12.500" fill="url(#as-g)"/><ellipse cx="95" cy="79" rx="4.200" ry="2.800" fill="#fff" opacity=".35"/></g><g class="d d3"><circle cx="131" cy="86" r="12.500" fill="#7a5a00" opacity=".18" transform="translate(0 2.500)"/><circle cx="131" cy="84" r="12.500" fill="url(#as-g)"/><ellipse cx="127" cy="79" rx="4.200" ry="2.800" fill="#fff" opacity=".35"/></g></g></g><g class="tk tk1" transform="translate(12 0)"><path d="M166 36L172 8Q173 4 177 5L189 10Q193 12 191 16Z" fill="url(#as-gl)" stroke="url(#as-gl)" stroke-width="3" stroke-linejoin="round"/></g><g class="tk tk2" transform="translate(12 0)"><path d="M178 52L206 40Q210 39 211 43L213 55Q213 59 209 60Z" fill="url(#as-gl)" stroke="url(#as-gl)" stroke-width="3" stroke-linejoin="round"/></g></svg>';
+  if (!document.getElementById("as-y")) { var hold = document.createElement("div"); hold.setAttribute("aria-hidden", "true"); hold.style.cssText = "position:absolute;width:0;height:0;overflow:hidden"; hold.innerHTML = '<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false"><defs><linearGradient id="as-y" x1="0.2" y1="0" x2="0.7" y2="1"><stop offset="0" stop-color="#fff07a"/><stop offset=".45" stop-color="#ffd92e"/><stop offset="1" stop-color="#f6b400"/></linearGradient><linearGradient id="as-yr" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff6a8" stop-opacity=".95"/><stop offset="1" stop-color="#e59d00" stop-opacity=".0"/></linearGradient><linearGradient id="as-w" x1="0.15" y1="0" x2="0.85" y2="1"><stop offset="0" stop-color="#ffffff"/><stop offset=".6" stop-color="#f4f0e9"/><stop offset="1" stop-color="#d9d2c6"/></linearGradient><radialGradient id="as-g" cx=".35" cy=".3" r=".8"><stop offset="0" stop-color="#2f8a3d"/><stop offset=".55" stop-color="#14631f"/><stop offset="1" stop-color="#0a3f12"/></radialGradient><linearGradient id="as-gl" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#3f9d4c"/><stop offset=".5" stop-color="#14631f"/><stop offset="1" stop-color="#0a3f12"/></linearGradient></defs></svg>'; document.body.appendChild(hold); }
   var CFG = { MAX_Q: 500, COOLDOWN: 4000, TIMEOUT: 75000, HIST: 6 };
 
   /* ---------- Daftar bagian (kunci peran sama dengan sop-app.js) ---------- */
@@ -283,7 +286,7 @@
     var re = arr(a.hl).length ? new RegExp("\\b(" + a.hl.map(function (x) { return x.replace(/[.*+?^${}()|[\]\\]/g, "\\$&"); }).join("|") + ")\\w*", "gi") : null;
     var h = "", cls = a.jenis === "lokal" ? " lokal" : a.jenis === "kosong" || a.jenis === "tidak_ditemukan" ? " warn" : "";
     var label = a.jenis === "kosong" || a.jenis === "tidak_ditemukan" ? "Belum tahu" : "Jawaban";
-    h += '<div class="ai-top"><span class="asta-av" aria-hidden="true"><span class="asta-img"></span></span><span class="ai-badge' + cls + '">' + label + "</span></div>";
+    h += '<div class="ai-top"><span class="asta-av" aria-hidden="true"><span class="asta-img">' + BUB + '</span></span><span class="ai-badge' + cls + '">' + label + "</span></div>";
     if (a.ringkas) h += (a.jenis === "kosong" ? "" : '<section class="ai-sec ai-lead"><h4>Intinya</h4>') + '<p class="ai-sum">' + fmtH(a.ringkas, re) + "</p>" + (a.jenis === "kosong" ? "" : "</section>");
     var L = arr(a.langkah);
     if (L.length) h += '<div class="ai-sec"><h4>Langkah</h4><ol class="ai-steps">' + L.map(function (s) {
@@ -336,7 +339,7 @@
   function renderPick() {
     var groups = {}, order = [];
     BAGIAN.forEach(function (b) { if (!groups[b.g]) { groups[b.g] = []; order.push(b.g); } groups[b.g].push(b); });
-    pick.innerHTML = '<div class="asta-hello"><div class="asta-hero" aria-hidden="true"><span class="asta-img" data-wave></span></div><div class="asta-say"><h2>Halo, aku ' + esc(NM) + '!</h2><p>Kamu dari bagian mana? Pilih dulu supaya aku mengutamakan SOP dan buku panduan yang paling berkaitan dengan tugasmu.</p></div></div>' +
+    pick.innerHTML = '<div class="asta-hello"><div class="asta-hero" aria-hidden="true"><span class="asta-img" data-wave>' + BUB + '</span></div><div class="asta-say"><h2>Halo, aku ' + esc(NM) + '!</h2><p>Kamu dari bagian mana? Pilih dulu supaya aku mengutamakan SOP dan buku panduan yang paling berkaitan dengan tugasmu.</p></div></div>' +
       order.map(function (g) {
         return '<div class="ai-grp"><h3>' + esc(g) + '</h3><div class="ai-tiles">' + groups[g].map(function (b) {
           var n = DATA.filter(function (s) { return b.r.some(function (r) { return s.own && (s.own.has(r) || s.inv.has(r)); }); }).length;
@@ -357,7 +360,7 @@
   function choose(k) {
     st.bag = BK[k]; st.hist = []; st.answers = [];
     pick.hidden = true; chat.hidden = false; setMode();
-    feed.innerHTML = '<div class="ai-hello"><span class="asta-av" aria-hidden="true"><span class="asta-img"></span></span><div><h3>Halo, ' + esc(st.bag.umum ? "silakan bertanya" : "pengurus " + st.bag.n) + '! Aku ASTA.</h3><p>Ceritakan masalah atau pertanyaanmu. Aku jawab berdasarkan SOP dan buku panduan, lengkap dengan langkah, tabel, dan alur bila perlu.</p></div></div>';
+    feed.innerHTML = '<div class="ai-hello"><span class="asta-av" aria-hidden="true"><span class="asta-img">' + BUB + '</span></span><div><h3>Halo, ' + esc(st.bag.umum ? "silakan bertanya" : "pengurus " + st.bag.n) + '! Aku ASTA.</h3><p>Ceritakan masalah atau pertanyaanmu. Aku jawab berdasarkan SOP dan buku panduan, lengkap dengan langkah, tabel, dan alur bila perlu.</p></div></div>';
     sugg.innerHTML = suggestions(st.bag).map(function (s) { return '<button type="button" data-ask="' + esc(s) + '">' + esc(s) + "</button>"; }).join("");
     feed.scrollTop = 0;
     setTimeout(build, 60);
@@ -373,7 +376,7 @@
     if (wait > 0) { ta.setCustomValidity(""); toast("Tunggu " + Math.ceil(wait / 1000) + " detik sebelum bertanya lagi."); return; }
     st.busy = true; st.last = Date.now(); send.disabled = true; ta.value = ""; grow(); sugg.hidden = true;
     var u = addMsg(esc(q), "ai-u");
-    var w = addMsg('<div class="ai-wait" role="status"><div class="ai-think"><span class="asta-av" aria-hidden="true"><span class="asta-img"></span></span><span>' + esc(NM) + ' sedang mencari di SOP dan buku panduan<em><i></i><i></i><i></i></em></span></div><i></i><i></i><i></i></div>', "ai-a");
+    var w = addMsg('<div class="ai-wait" role="status"><div class="ai-think"><span class="asta-av" aria-hidden="true"><span class="asta-img">' + BUB + '</span></span><span>' + esc(NM) + ' sedang mencari di SOP dan buku panduan<em><i></i><i></i><i></i></em></span></div><i></i><i></i><i></i></div>', "ai-a");
     avBusy(true);
     u.scrollIntoView({ behavior: "smooth", block: "start" });
     setTimeout(function () {
@@ -436,7 +439,7 @@
     el.innerHTML =
       '<div class="asta-bubble" aria-hidden="true"><span class="asta-sizer"></span><span class="asta-txt"></span><span class="asta-dots"><i></i><i></i><i></i></span></div>' +
       '<a class="asta-btn" href="#tanya-ai" aria-label="Buka ' + esc(NM) + ', asisten AI untuk bertanya soal SOP dan buku panduan">' +
-        '<span class="asta-shadow"></span><span class="asta-float"><span class="asta-tilt"><span class="asta-img"></span></span></span><span class="asta-dot"></span></a>';
+        '<span class="asta-shadow"></span><span class="asta-float"><span class="asta-tilt"><span class="asta-img">' + BUB + '</span></span></span><span class="asta-dot"></span></a>';
     var bub = el.querySelector(".asta-bubble"), sizer = el.querySelector(".asta-sizer"), txt = el.querySelector(".asta-txt"),
         btn = el.querySelector(".asta-btn"), tilt = el.querySelector(".asta-tilt");
     var timers = [], off = false, idx = -1;

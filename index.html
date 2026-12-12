@@ -514,11 +514,11 @@ html.focus-on .is-dim::after{opacity:var(--dim)}
 @keyframes tkb{50%{box-shadow:0 0 0 4px rgba(217,58,11,.3)}}
 @media (prefers-reduced-motion:reduce){.day.fire,.day.fire::before,.fl,.tk-tag.hot{animation:none}}
 </style>
-<link rel="stylesheet" href="ai.css?v=5">
+<link rel="stylesheet" href="ai.css?v=6">
 <link rel="stylesheet" href="corner.css?v=4">
 <link rel="stylesheet" href="corner-form.css?v=2">
 <link rel="stylesheet" href="rapot.css?v=3">
-<link rel="stylesheet" href="ikon.css?v=4">
+<link rel="stylesheet" href="ikon.css?v=5">
 <style id="profil-css">
 /* ===== Profil pengurus: avatar, penanda pimpinan, kartu profil ===== */
 .av{--s:40px;position:relative;flex:none;width:var(--s);height:var(--s);border-radius:50%;overflow:hidden;display:grid;place-items:center;background:linear-gradient(145deg,#c9a85c,var(--ink));color:var(--gold);font:700 calc(var(--s)*.38)/1 var(--serif);letter-spacing:.02em;box-shadow:0 0 0 2px var(--paper),0 0 0 3.5px var(--line)}
@@ -671,7 +671,7 @@ footer{border-top:4px solid var(--red)}
 @media (max-width:980px){.hero-grid{padding:56px 0 64px}.about{grid-template-columns:1fr;gap:16px}}
 </style>
 <link rel="stylesheet" href="luxe.css?v=1">
-<link rel="stylesheet" href="fx.css?v=1">
+<link rel="stylesheet" href="fx.css?v=3">
 </head>
 
 <body>
@@ -731,8 +731,8 @@ footer{border-top:4px solid var(--red)}
 <section id="papan" class="papan-sec" aria-labelledby="papan-title" hidden>
   <div class="wrap">
     <div class="sec-head">
-      <h2 id="papan-title">Papan acara</h2>
-      <p>Agenda terdekat, ditampilkan seperti papan pengumuman. Geser, atau pakai panah untuk melihat acara lain.</p>
+      <h2 id="papan-title">Poster kegiatan</h2>
+      <p>Poster kegiatan terdekat. Geser, atau pakai panah untuk melihat poster lain. Ketuk poster untuk memperbesar.</p>
     </div>
     <div class="pbd" id="pbd"></div>
   </div>
@@ -870,14 +870,39 @@ footer{border-top:4px solid var(--red)}
   <div class="wrap">
     <div class="sec-head">
       <h2 id="alumni-title">Buku alumni</h2>
-      <p>Daftar nama dan nomor telepon alumni, dikelompokkan per angkatan. Pilih angkatan untuk membukanya.</p>
+      <p>Daftar nama dan nomor telepon alumni, dikelompokkan per angkatan. Buka bukunya, lalu pilih angkatan.</p>
     </div>
-    <div class="al-tools">
-      <label class="al-search"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg><input id="al-q" type="search" placeholder="Cari nama atau nomor telepon" autocomplete="off" aria-label="Cari alumni"></label>
-      <p class="al-sum" id="al-sum" aria-live="polite"></p>
+
+    <!-- Sampul: klik untuk membuka bukunya -->
+    <div class="pd-teaser al-teaser" id="al-cover">
+      <div class="ik ik-guide ik-alumni" id="al-ik" role="button" tabindex="0" aria-label="Buka Buku Alumni"><div class="ik-t">
+<div class="ik-bind"><b class="foil">Alumni</b><i class="emb"></i></div>
+<div class="ik-card"><b class="sp-clip"></b><s class="ik-tabs"><i></i><i></i><i></i></s><i class="gd-rib"></i><em><span id="al-ik-n">0</span> angkatan</em><strong>Daftar isi</strong><ol class="gd-list" id="al-ik-list"><li><span>Angkatan Satu</span><b>1</b></li><li><span>Angkatan Dua</span><b>2</b></li><li><span>Angkatan Tiga</span><b>3</b></li><li><span>Angkatan Empat</span><b>4</b></li></ol></div>
+</div></div>
+      <div>
+        <h3>Buku Alumni</h3>
+        <p>Cari nama atau nomor telepon, atau pilih angkatan untuk melihat seluruh alumninya.</p>
+        <button type="button" class="btn btn-gold" id="al-open">Buka Buku Alumni</button>
+      </div>
     </div>
-    <div id="al-list"></div>
-    <p class="al-empty" id="al-empty" hidden>Data alumni belum tersedia.</p>
+
+    <!-- Isi buku: muncul setelah sampul dibuka -->
+    <div class="al-book" id="al-book" hidden>
+      <div class="al-book-in">
+        <div class="al-hd">
+          <span class="al-emb" aria-hidden="true"></span>
+          <div class="al-hd-t"><h3>Buku Alumni</h3><small id="al-sum" aria-live="polite"></small></div>
+          <button type="button" class="al-close" id="al-close"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M5 12h14M11 6l-6 6 6 6"/></svg>Tutup buku</button>
+        </div>
+        <div class="al-pages">
+          <div class="al-tools">
+            <label class="al-search"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg><input id="al-q" type="search" placeholder="Cari nama atau nomor telepon" autocomplete="off" aria-label="Cari alumni"></label>
+          </div>
+          <div id="al-list"></div>
+          <p class="al-empty" id="al-empty" hidden>Data alumni belum tersedia.</p>
+        </div>
+      </div>
+    </div>
   </div>
 </section>
 
@@ -1471,12 +1496,12 @@ footer{border-top:4px solid var(--red)}
    mencegah browser/CDN memakai salinan lama yang masih kosong. */
 (function(){var t=Math.floor(Date.now()/300000);["asta-data.js","panduan-data.js"].forEach(function(f){document.write('<script src="'+f+'?t='+t+'"><\/script>');});})();
 </script>
-<script src="ai.js?v=8"></script>
+<script src="ai.js?v=9"></script>
 <script>__LOAD("alumni-data.js");</script>
 <script src="stars.js?v=2" defer></script>
 <script src="fx.js?v=1" defer></script>
-<script src="papan.js?v=1" defer></script>
-<script src="alumni.js?v=1" defer></script>
+<script src="papan.js?v=2" defer></script>
+<script src="alumni.js?v=2" defer></script>
 
 <script src="luxe.js?v=1" defer></script>
 </body>

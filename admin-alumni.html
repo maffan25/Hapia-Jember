@@ -58,6 +58,11 @@ textarea{min-height:120px;resize:vertical;font-size:14.5px}
 .del{width:40px;height:40px;border-radius:50%;border:1.5px solid var(--line);background:#fff;color:var(--red);font-size:20px;line-height:1;cursor:pointer}
 .del:hover{background:#fde8e8;border-color:var(--red)}
 .empty{background:#fff;border:1.5px dashed var(--line);border-radius:var(--r);padding:34px 20px;text-align:center;color:var(--muted)}
+.names{display:grid;gap:8px;grid-template-columns:repeat(auto-fill,minmax(280px,1fr))}
+.nrow{display:grid;grid-template-columns:auto minmax(0,1fr);gap:4px 10px;align-items:center;background:var(--cream);border:1px solid var(--line);border-radius:14px;padding:8px 10px}
+.nrow b{font:700 15px var(--serif);white-space:nowrap}
+.nrow small{grid-column:1/-1;color:var(--muted);font-size:12.5px;margin-top:-2px}
+.nrow input{padding:7px 10px;font-size:14.5px}
 .hint{font-size:13.5px;color:var(--muted);margin-top:10px}
 .warn{background:#fff7d6;border:1px solid #ecd67a;border-radius:var(--r);padding:12px 16px;font-size:14px;margin:12px 0}
 .privacy{background:#fdeeee;border:1px solid #efb9bb;border-radius:var(--r);padding:12px 16px;font-size:14px;margin:12px 0;color:#6b1d20}
@@ -79,7 +84,7 @@ textarea{min-height:120px;resize:vertical;font-size:14.5px}
   <div class="wrap">
     <span class="tag">Editor</span>
     <h1>Buku Alumni</h1>
-    <p>Daftar nama, nomor telepon, dan angkatan. Perubahan disimpan sementara di peramban ini sampai kamu mengunduh <b>alumni-data.js</b>.</p>
+    <p>Daftar nama, nomor telepon, angkatan, dan nama angkatan. Perubahan disimpan sementara di peramban ini sampai kamu mengunduh <b>alumni-data.js</b>.</p>
   </div>
 </header>
 
@@ -94,7 +99,7 @@ textarea{min-height:120px;resize:vertical;font-size:14.5px}
     <form id="addform" class="addrow" autocomplete="off">
       <input id="n-nama" placeholder="Nama lengkap" aria-label="Nama lengkap" required>
       <input id="n-tel" placeholder="Nomor telepon, misalnya 08123456789" aria-label="Nomor telepon" inputmode="tel">
-      <input id="n-ang" placeholder="Angkatan, misalnya 2015" aria-label="Angkatan" inputmode="numeric">
+      <input id="n-ang" placeholder="Angkatan, misalnya 12 atau 2015" aria-label="Angkatan" inputmode="numeric">
       <button class="btn dark" type="submit">Tambah</button>
     </form>
   </section>
@@ -119,6 +124,13 @@ textarea{min-height:120px;resize:vertical;font-size:14.5px}
     </div>
   </section>
 
+  <section class="card" aria-labelledby="t-names">
+    <h2 id="t-names">Nama angkatan</h2>
+    <p>Beri nama pada tiap angkatan, misalnya &ldquo;Pelopor&rdquo;. Kalau dikosongkan, situs menuliskan angkanya dengan huruf (12 menjadi &ldquo;Dua Belas&rdquo;).</p>
+    <div class="names" id="names"></div>
+    <p class="hint" id="names-empty">Nama angkatan muncul di sini setelah ada alumni.</p>
+  </section>
+
   <div class="tools" role="search">
     <input id="q" type="search" placeholder="Cari nama atau nomor telepon" aria-label="Cari alumni">
     <select id="f-ang" aria-label="Saring angkatan"><option value="">Semua angkatan</option></select>
@@ -134,7 +146,15 @@ textarea{min-height:120px;resize:vertical;font-size:14.5px}
 (function(){
   var KEY = "hapia-alumni-draft";
   var BASE = (window.ALUMNI || []).map(function(a){ return {nama: String(a.nama||""), telepon: String(a.telepon==null?"":a.telepon), angkatan: String(a.angkatan==null?"":a.angkatan)}; });
-  var rows = load(), downloaded = false, tT = 0;
+  var KEYN = "hapia-alumni-names-draft";
+  var BASEN = cleanNames(window.ALUMNI_ANGKATAN);
+  var rows = load(), names = loadNames(), downloaded = false, tT = 0, namesSig = "";
+  function cleanNames(o){ var r = {}; if (o && typeof o === "object") Object.keys(o).forEach(function(k){ var v = String(o[k] == null ? "" : o[k]).trim(); if (v) r[String(k).trim()] = v; }); return r; }
+  function loadNames(){ try { var d = JSON.parse(localStorage.getItem(KEYN) || "null"); if (d && typeof d === "object" && !Array.isArray(d)) return cleanNames(d); } catch (e) {} return cleanNames(BASEN); }
+  function saveNames(){ try { localStorage.setItem(KEYN, JSON.stringify(names)); } catch (e) {} }
+  var SW = ["", "satu", "dua", "tiga", "empat", "lima", "enam", "tujuh", "delapan", "sembilan", "sepuluh", "sebelas"];
+  function tb(n){ if (n < 12) return SW[n]; if (n < 20) return tb(n - 10) + " belas"; if (n < 100) return tb(Math.floor(n / 10)) + " puluh" + (n % 10 ? " " + tb(n % 10) : ""); if (n < 200) return "seratus" + (n % 100 ? " " + tb(n % 100) : ""); if (n < 1000) return tb(Math.floor(n / 100)) + " ratus" + (n % 100 ? " " + tb(n % 100) : ""); if (n < 2000) return "seribu" + (n % 1000 ? " " + tb(n % 1000) : ""); if (n < 1e6) return tb(Math.floor(n / 1000)) + " ribu" + (n % 1000 ? " " + tb(n % 1000) : ""); return String(n); }
+  function words(k){ if (!/^\d{1,6}$/.test(k) || +k === 0) return ""; return tb(+k).replace(/(^|\s)(\S)/g, function(m, a, b){ return a + b.toUpperCase(); }); }
 
   function $(i){ return document.getElementById(i); }
   function esc(t){ return String(t == null ? "" : t).replace(/[&<>"]/g, function(c){ return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]; }); }
@@ -148,7 +168,10 @@ textarea{min-height:120px;resize:vertical;font-size:14.5px}
     return BASE.map(clean);
   }
   function save(){ try { localStorage.setItem(KEY, JSON.stringify(rows)); } catch (e) {} }
-  function dirty(){ return JSON.stringify(rows) !== JSON.stringify(BASE); }
+  function dirty(){ return JSON.stringify(rows) !== JSON.stringify(BASE) || JSON.stringify(sortObj(usedNames())) !== JSON.stringify(sortObj(BASEN)); }
+  function sortObj(o){ var r = {}; Object.keys(o).sort().forEach(function(k){ r[k] = o[k]; }); return r; }
+  /* hanya nama untuk angkatan yang masih ada */
+  function usedNames(){ var set = {}, r = {}; rows.forEach(function(x){ if (x.angkatan) set[x.angkatan] = 1; }); Object.keys(names).forEach(function(k){ if (set[k] && String(names[k]).trim()) r[k] = String(names[k]).trim(); }); return r; }
   function bad(r){ return !r.nama || !r.angkatan || (r.telepon && digits(r.telepon).length < 8); }
   function toast(t){ var el = $("toast"); el.textContent = t; el.classList.add("on"); clearTimeout(tT); tT = setTimeout(function(){ el.classList.remove("on"); }, 2600); }
 
@@ -161,7 +184,7 @@ textarea{min-height:120px;resize:vertical;font-size:14.5px}
     $("status-t").innerHTML = n + " alumni. " + msg + (incomplete ? " <b>" + incomplete + " baris belum lengkap</b> (nama, angkatan, dan nomor yang valid)." : "");
     $("dl").disabled = !n;
   }
-  function touch(){ downloaded = false; save(); status(); }
+  function touch(){ downloaded = false; save(); saveNames(); status(); }
 
   function angkatanOptions(){
     var sel = $("f-ang"), cur = sel.value, set = {};
@@ -170,6 +193,24 @@ textarea{min-height:120px;resize:vertical;font-size:14.5px}
     sel.innerHTML = '<option value="">Semua angkatan</option>' + ks.map(function(k){ return '<option value="' + esc(k) + '">Angkatan ' + esc(k) + '</option>'; }).join("");
     sel.value = ks.indexOf(cur) > -1 ? cur : "";
   }
+
+  function renderNames(){
+    var set = {}; rows.forEach(function(r){ if (r.angkatan) set[r.angkatan] = true; });
+    var ks = Object.keys(set).sort(function(a, b){ return (+b || 0) - (+a || 0) || a.localeCompare(b, "id"); });
+    var sig = ks.join("|");
+    $("names-empty").hidden = ks.length > 0;
+    if (sig === namesSig) return;
+    namesSig = sig;
+    $("names").innerHTML = ks.map(function(k){
+      var num = !isNaN(+k), w = num ? words(k) : "";
+      return '<label class="nrow"><b>' + (num ? "Angkatan " : "") + esc(k) + '</b><input data-n="' + esc(k) + '" value="' + esc(names[k] || "") + '" maxlength="40" placeholder="' + (w ? esc(w) : "Nama angkatan") + '" aria-label="Nama untuk angkatan ' + esc(k) + '">' +
+        (w ? '<small>Kosong: ditulis &ldquo;' + esc(w) + '&rdquo;</small>' : '') + '</label>';
+    }).join("");
+  }
+  $("names").addEventListener("input", function(e){
+    var k = e.target.getAttribute && e.target.getAttribute("data-n"); if (k == null) return;
+    names[k] = e.target.value; saveNames(); downloaded = false; status();
+  });
 
   function view(){
     var fa = $("f-ang").value, q = $("q").value.trim().toLowerCase(), idx = [];
@@ -182,7 +223,7 @@ textarea{min-height:120px;resize:vertical;font-size:14.5px}
   }
 
   function render(){
-    angkatanOptions();
+    angkatanOptions(); renderNames();
     var idx = view(), list = $("list");
     $("count").textContent = idx.length === rows.length ? rows.length + " baris" : idx.length + " dari " + rows.length + " baris";
     if (!rows.length){ list.innerHTML = '<div class="empty">Belum ada alumni. Tambahkan lewat kolom di atas, atau muat alumni-data.js dari GitHub.</div>'; status(); return; }
@@ -251,10 +292,14 @@ textarea{min-height:120px;resize:vertical;font-size:14.5px}
     var rd = new FileReader();
     rd.onload = function(){
       try {
-        var t = String(rd.result), a = t.indexOf("["), b = t.lastIndexOf("]");
-        var data = JSON.parse(t.slice(a, b + 1));
+        var t = String(rd.result), cut = t.indexOf("window.ALUMNI_ANGKATAN"), head = cut > -1 ? t.slice(0, cut) : t, tail = cut > -1 ? t.slice(cut) : "";
+        var a = head.indexOf("["), b = head.lastIndexOf("]");
+        var data = JSON.parse(head.slice(a, b + 1));
         if (!Array.isArray(data)) throw new Error("bukan daftar");
         rows = data.map(function(x){ return clean(x || {}); });
+        names = {};
+        if (tail) { var c = tail.indexOf("{"), d = tail.lastIndexOf("}"); if (c > -1 && d > c) names = cleanNames(JSON.parse(tail.slice(c, d + 1))); }
+        namesSig = ""; saveNames();
         downloaded = false; save(); render();
         toast(rows.length + " alumni dimuat dari file.");
       } catch (err) { toast("File tidak bisa dibaca. Pastikan ini alumni-data.js."); }
@@ -265,14 +310,14 @@ textarea{min-height:120px;resize:vertical;font-size:14.5px}
 
   $("reset").addEventListener("click", function(){
     if (!confirm("Kembalikan ke data yang ada di situs? Perubahan di peramban ini akan hilang.")) return;
-    rows = BASE.map(clean); downloaded = false;
-    try { localStorage.removeItem(KEY); } catch (e) {}
+    rows = BASE.map(clean); names = cleanNames(BASEN); namesSig = ""; downloaded = false;
+    try { localStorage.removeItem(KEY); localStorage.removeItem(KEYN); } catch (e) {}
     render(); toast("Dikembalikan ke data situs.");
   });
 
   $("clear").addEventListener("click", function(){
     if (!confirm("Kosongkan semua alumni? Ini belum tersimpan sampai kamu mengunduh file.")) return;
-    rows = []; touch(); render();
+    rows = []; names = {}; namesSig = ""; touch(); render();
   });
 
   $("dl").addEventListener("click", function(){
@@ -282,7 +327,7 @@ textarea{min-height:120px;resize:vertical;font-size:14.5px}
       return a.angkatan.localeCompare(b.angkatan, "id") || a.nama.localeCompare(b.nama, "id");
     });
     var skipped = rows.length - sorted.length;
-    var out = "/* alumni-data.js: buku alumni " + (window.SITUS ? SITUS.nama : "HAPIA") + ".\n   Jangan diedit manual. Gunakan admin-alumni.html, lalu unduh file ini dan unggah ke GitHub.\n   Terakhir dibuat: " + new Date().toLocaleString("id-ID") + " */\nwindow.ALUMNI = " + JSON.stringify(sorted, null, 1) + ";\n";
+    var out = "/* alumni-data.js: buku alumni " + (window.SITUS ? SITUS.nama : "HAPIA") + ".\n   Jangan diedit manual. Gunakan admin-alumni.html, lalu unduh file ini dan unggah ke GitHub.\n   Terakhir dibuat: " + new Date().toLocaleString("id-ID") + " */\nwindow.ALUMNI = " + JSON.stringify(sorted, null, 1) + ";\n/* Nama angkatan (kosong = angkanya ditulis dengan huruf) */\nwindow.ALUMNI_ANGKATAN = " + JSON.stringify(sortObj(usedNames()), null, 1) + ";\n";
     var blob = new Blob([out], {type: "text/javascript"}), a = document.createElement("a");
     a.href = URL.createObjectURL(blob); a.download = "alumni-data.js";
     document.body.appendChild(a); a.click(); a.remove();

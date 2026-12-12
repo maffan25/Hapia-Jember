@@ -67,11 +67,22 @@ label{font-weight:600;font-size:14px;display:grid;gap:6px}label small{font-weigh
 .fab{position:fixed;right:18px;bottom:calc(18px + env(safe-area-inset-bottom));z-index:30;box-shadow:0 14px 30px -10px rgba(11,47,29,.55)}
 @media (max-width:520px){.ev{grid-template-columns:52px minmax(0,1fr);gap:12px;padding:14px}.row2{grid-template-columns:1fr}.dt b{font-size:20px}}
 
+.pf{display:grid;gap:8px}.pf-l{font-weight:600;font-size:14px}.pf-l small{font-weight:400;color:var(--muted)}
+.pf-box{display:grid;grid-template-columns:auto minmax(0,1fr);gap:14px;align-items:center;background:var(--cream);border:1.5px dashed var(--line);border-radius:14px;padding:12px}
+.pf-prev{width:92px;aspect-ratio:4/5;border-radius:10px;overflow:hidden;background:#fff;border:1px solid var(--line);display:grid;place-items:center}
+.pf-prev img{max-width:100%;max-height:100%;object-fit:contain;display:block}
+.pf-prev.none{color:var(--muted);font-size:12px;text-align:center;padding:6px}
+.pf-act{display:flex;flex-wrap:wrap;gap:8px;align-items:center;min-width:0}
+.pf-act small{flex-basis:100%;color:var(--muted);font-size:13px;line-height:1.4}
+.pf-busy{opacity:.6;pointer-events:none}
+.thumb{float:right;width:58px;height:72px;object-fit:cover;border-radius:8px;border:1px solid var(--line);margin:0 0 6px 12px;background:#fff}
+.meta i.ok{background:#e1f2e6;color:#1d5d34}.meta i.no{background:#fff3cf;color:#6b5420}
+@media (max-width:520px){.pf-box{grid-template-columns:1fr}.pf-prev{width:110px}.thumb{width:48px;height:60px}}
 .menu-admin{display:inline-block;margin-bottom:10px;font-size:13.5px;font-weight:600;color:#f8d24a;text-decoration:underline;text-underline-offset:3px}.menu-admin:hover{color:#fff}
 </style>
 </head>
 <body>
-<header><div class="wrap"><a class="menu-admin" href="admin.html">&larr; Menu admin</a><br><span class="tag">Khusus pengelola</span><h1>Editor Kalender Kegiatan</h1><p>Tambah, ubah, atau hapus kegiatan di sini. Setelah selesai, unduh <b>events.js</b> lalu unggah ke GitHub.</p></div></header>
+<header><div class="wrap"><a class="menu-admin" href="admin.html">&larr; Menu admin</a><br><span class="tag">Khusus pengelola</span><h1>Editor Kalender Kegiatan</h1><p>Tambah, ubah, atau hapus kegiatan di sini, termasuk mengunggah poster/flyer tiap kegiatan. Setelah selesai, unduh <b>events.js</b> lalu unggah ke GitHub.</p></div></header>
 
 <div class="status" id="status" role="status"><div class="wrap"><i class="dot"></i><span id="stxt"></span><span style="flex:1"></span><button class="btn gold sm" id="dl">Unduh events.js</button></div></div>
 
@@ -123,6 +134,18 @@ label{font-weight:600;font-size:14px;display:grid;gap:6px}label small{font-weigh
       </div>
       <label>Kategori<input id="f-cat" list="cats" maxlength="40" placeholder="Internal"><datalist id="cats"><option>Internal</option><option>Akademik</option><option>Eksternal</option><option>Rapat</option><option>Kegiatan</option></datalist></label>
       <label>Deskripsi<textarea id="f-desc" maxlength="1000"></textarea></label>
+      <div class="pf" id="pf">
+        <span class="pf-l">Poster / flyer <small>(gambar hasil unggahan, tampil di &ldquo;Poster kegiatan&rdquo; beranda)</small></span>
+        <div class="pf-box">
+          <div class="pf-prev none" id="pf-prev">Belum ada poster</div>
+          <div class="pf-act">
+            <button type="button" class="btn sm dark" id="pf-pick">Pilih gambar</button>
+            <button type="button" class="btn sm red" id="pf-del" hidden>Hapus poster</button>
+            <input type="file" id="pf-file" accept="image/png,image/jpeg,image/webp" hidden>
+            <small id="pf-info">PNG, JPG, atau WebP. Gambar otomatis diperkecil (maks. 1280 px) agar situs tetap ringan. Kegiatan tanpa poster tidak tampil di beranda, tetapi tetap ada di kalender.</small>
+          </div>
+        </div>
+      </div>
       <div class="err" id="err" role="alert"></div>
     </div>
     <div class="ff"><button class="btn" type="button" id="cancel">Batal</button><button class="btn gold" type="submit" id="save">Simpan</button></div>
@@ -138,8 +161,8 @@ label{font-weight:600;font-size:14px;display:grid;gap:6px}label small{font-weigh
   var MON = ["Jan","Feb","Mar","Apr","Mei","Jun","Jul","Agu","Sep","Okt","Nov","Des"];
   function $(id){ return document.getElementById(id); }
   function esc(t){ return String(t == null ? "" : t).replace(/[&<>"]/g, function(c){ return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]; }); }
-  function norm(e){ var o = {date: e.date || "", title: String(e.title || "").trim(), cat: e.cat || "", time: e.time || "", place: e.place || "", desc: e.desc || ""}; if (e.end) o.end = e.end; return o; }
-  function sig(e){ var n = norm(e); return [n.date, n.end || "", n.title, n.cat, n.time, n.place, n.desc].join("\u0001"); }
+  function norm(e){ var o = {date: e.date || "", title: String(e.title || "").trim(), cat: e.cat || "", time: e.time || "", place: e.place || "", desc: e.desc || ""}; if (e.end) o.end = e.end; if (e.poster) o.poster = e.poster; return o; }
+  function sig(e){ var n = norm(e); return [n.date, n.end || "", n.title, n.cat, n.time, n.place, n.desc, n.poster ? n.poster.length + ":" + n.poster.slice(-64) : ""].join("\u0001"); }
   function cmp(a, b){ return a.date < b.date ? -1 : a.date > b.date ? 1 : a.title.localeCompare(b.title); }
   var nid = 0;
   function load(arr){ return (arr || []).map(function(e){ var n = norm(e); n._id = ++nid; return n; }); }
@@ -158,9 +181,10 @@ label{font-weight:600;font-size:14px;display:grid;gap:6px}label small{font-weigh
   function status(){
     var c = changes(), st = $("status");
     st.className = "status" + (c.n ? (downloaded ? " done" : " dirty") : "");
-    $("stxt").innerHTML = !c.n ? "Sama dengan versi di situs. <b>" + ev.length + " kegiatan</b>."
+    var kb = Math.round(new Blob([output()]).size / 1024), big = kb > 1500 ? " Ukuran besar: hapus poster kegiatan yang sudah lewat agar situs tetap cepat." : "";
+    $("stxt").innerHTML = (!c.n ? "Sama dengan versi di situs. <b>" + ev.length + " kegiatan</b>."
       : downloaded ? "<b>File sudah diunduh.</b> Tinggal unggah <b>events.js</b> ke GitHub."
-      : "<b>Ada perubahan belum diterbitkan</b> (" + c.add + " baru atau diubah, " + c.rem + " dihapus atau diganti).";
+      : "<b>Ada perubahan belum diterbitkan</b> (" + c.add + " baru atau diubah, " + c.rem + " dihapus atau diganti).") + " <span style=\"color:var(--muted)\">events.js ± " + kb + " KB.</span>" + big;
   }
   function render(){
     var t = today(), s = q.toLowerCase();
@@ -174,7 +198,7 @@ label{font-weight:600;font-size:14px;display:grid;gap:6px}label small{font-weigh
     $("list").innerHTML = l.length ? l.map(function(e){
       var p = dparts(e.date) || {d:"?", m:0};
       var range = e.end ? dlong(e.date) + " sampai " + dlong(e.end) : dlong(e.date);
-      return '<article class="ev"><div class="dt"><b>' + p.d + '</b><span>' + MON[p.m] + '</span></div><div><h3>' + esc(e.title) + '</h3><div class="meta"><i>' + esc(range) + '</i>' +
+      return '<article class="ev"><div class="dt"><b>' + p.d + '</b><span>' + MON[p.m] + '</span></div><div>' + (e.poster ? '<img class="thumb" src="' + esc(e.poster) + '" alt="Poster ' + esc(e.title) + '">' : '') + '<h3>' + esc(e.title) + '</h3><div class="meta"><i>' + esc(range) + '</i>' + (e.poster ? '<i class="ok">Ada poster</i>' : '<i class="no">Belum ada poster</i>') +
         (e.cat ? '<i>' + esc(e.cat) + '</i>' : '') + (e.time ? '<i>' + esc(e.time) + '</i>' : '') + (e.place ? '<i>' + esc(e.place) + '</i>' : '') + '</div>' +
         (e.desc ? '<p>' + esc(e.desc) + '</p>' : '') +
         '<div class="act"><button class="btn sm" data-a="edit" data-id="' + e._id + '">Edit</button><button class="btn sm" data-a="dup" data-id="' + e._id + '">Duplikat</button><button class="btn sm red" data-a="del" data-id="' + e._id + '">Hapus</button></div></div></article>';
@@ -189,8 +213,55 @@ label{font-weight:600;font-size:14px;display:grid;gap:6px}label small{font-weigh
   }
 
   /* form */
+  var curPoster = "", posterBusy = false;
+  function setPoster(src, info){
+    curPoster = src || "";
+    var pv = $("pf-prev");
+    if (curPoster) { pv.className = "pf-prev"; pv.innerHTML = '<img src="' + esc(curPoster) + '" alt="Pratinjau poster">'; }
+    else { pv.className = "pf-prev none"; pv.textContent = "Belum ada poster"; }
+    $("pf-del").hidden = !curPoster;
+    $("pf-pick").textContent = curPoster ? "Ganti gambar" : "Pilih gambar";
+    if (info) $("pf-info").textContent = info;
+    else if (curPoster) $("pf-info").textContent = "Poster terpasang (± " + Math.round(curPoster.length * 0.75 / 1024) + " KB). Tekan Simpan, lalu unduh events.js.";
+  }
+  /* Perkecil gambar di peramban: sisi terpanjang maks. 1280 px, JPEG, target < ±190 KB */
+  function readPoster(file, cb){
+    if (!/^image\/(png|jpe?g|webp)$/i.test(file.type)) { cb(null, "Pilih gambar PNG, JPG, atau WebP."); return; }
+    if (file.size > 25 * 1024 * 1024) { cb(null, "Gambar terlalu besar (maks. 25 MB)."); return; }
+    var fr = new FileReader();
+    fr.onerror = function(){ cb(null, "Gambar tidak bisa dibaca."); };
+    fr.onload = function(){
+      var im = new Image();
+      im.onerror = function(){ cb(null, "Gambar tidak bisa dibuka. Coba format lain."); };
+      im.onload = function(){
+        var MAX = 1280, LIM = 260000, w = im.naturalWidth, h = im.naturalHeight, k = Math.min(1, MAX / Math.max(w, h)), cw = Math.round(w * k), ch = Math.round(h * k);
+        var c = document.createElement("canvas"), g;
+        function draw(W, H){ c.width = W; c.height = H; g = c.getContext("2d"); g.fillStyle = "#fff"; g.fillRect(0, 0, W, H); g.imageSmoothingQuality = "high"; g.drawImage(im, 0, 0, W, H); }
+        draw(cw, ch);
+        var q = .88, out = c.toDataURL("image/jpeg", q);
+        while (out.length > LIM && q > .55) { q -= .07; out = c.toDataURL("image/jpeg", q); }
+        var s = 1;
+        while (out.length > LIM && s > .5) { s -= .12; draw(Math.round(cw * s), Math.round(ch * s)); out = c.toDataURL("image/jpeg", .6); }
+        cb(out, null, c.width + " × " + c.height + " px");
+      };
+      im.src = fr.result;
+    };
+    fr.readAsDataURL(file);
+  }
+  $("pf-pick").onclick = function(){ $("pf-file").click(); };
+  $("pf-file").addEventListener("change", function(e){
+    var f = e.target.files && e.target.files[0]; e.target.value = ""; if (!f) return;
+    posterBusy = true; $("pf").classList.add("pf-busy"); $("pf-info").textContent = "Memproses gambar…";
+    readPoster(f, function(src, err, dim){
+      posterBusy = false; $("pf").classList.remove("pf-busy");
+      if (err) { $("pf-info").textContent = err; return; }
+      setPoster(src, dim + " · ± " + Math.round(src.length * 0.75 / 1024) + " KB. Tekan Simpan, lalu unduh events.js.");
+    });
+  });
+  $("pf-del").onclick = function(){ setPoster("", "Poster dihapus. Tekan Simpan untuk menerapkan."); };
+
   function openForm(e){
-    editing = e || null; $("err").textContent = "";
+    editing = e || null; $("err").textContent = ""; setPoster(e && e.poster || "");
     $("ftitle").textContent = e ? "Edit kegiatan" : "Tambah kegiatan";
     $("f-title").value = e ? e.title : ""; $("f-date").value = e ? e.date : ""; $("f-end").value = e && e.end ? e.end : "";
     $("f-time").value = e ? e.time : ""; $("f-place").value = e ? e.place : ""; $("f-cat").value = e ? e.cat : "Internal"; $("f-desc").value = e ? e.desc : "";
@@ -199,6 +270,8 @@ label{font-weight:600;font-size:14px;display:grid;gap:6px}label small{font-weigh
   $("form").addEventListener("submit", function(x){
     x.preventDefault();
     var o = {title: $("f-title").value.trim(), date: $("f-date").value, end: $("f-end").value, time: $("f-time").value.trim(), place: $("f-place").value.trim(), cat: $("f-cat").value.trim(), desc: $("f-desc").value.trim()};
+    if (posterBusy) { $("err").textContent = "Tunggu, gambar masih diproses."; return; }
+    if (curPoster) o.poster = curPoster;
     if (!o.title) { $("err").textContent = "Judul wajib diisi."; return; }
     if (!dparts(o.date)) { $("err").textContent = "Tanggal mulai wajib diisi."; return; }
     if (o.end && o.end < o.date) { $("err").textContent = "Tanggal selesai tidak boleh sebelum tanggal mulai."; return; }

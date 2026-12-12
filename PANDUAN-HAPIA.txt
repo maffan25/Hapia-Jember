@@ -17,8 +17,8 @@ Isian yang sedang dikerjakan tidak hilang saat berpindah bagian. Titik emas di m
 Tiap bagian menghasilkan satu file untuk diunggah ke GitHub (timpa file lama):
   Pengaturan Situs      nama, logo, beranda, visi/misi, program, kontak, sosmed, footer, MENU     -> situs-data.js
   Pengurus dan Anggota  pimpinan inti, kelompok, unit, anggota                                   -> anggota.js
-  Kalender Kegiatan     agenda                                                                   -> events.js
-  Buku Alumni           nama, telepon, angkatan                                                  -> alumni-data.js
+  Kalender Kegiatan     agenda + POSTER/FLYER tiap kegiatan (unggah gambar)                      -> events.js
+  Buku Alumni           nama, telepon, angkatan, NAMA ANGKATAN (mis. "Pelopor")                  -> alumni-data.js
   Pengumuman            teks berjalan "Info terbaru"                                             -> pengumuman.js
   Corner                event, absensi, soal, PIN                                                -> corner-data.js
   Pusat SOP             dokumen SOP                                                              -> sop-data.js
@@ -55,3 +55,11 @@ admin.html + admin-embed.js + admin-*.html  Pusat Admin dan isinya (jangan dihap
 fx.css fx.js papan.js alumni.js stars.js tampilan latar, cincin logo, papan acara, dan buku alumni (jangan dihapus).
 index.html halaman utama | situs.js pengaturan pusat | *-data.js, anggota.js, events.js,
 pengumuman.js data yang diunggah ulang | logo.* favicon.png og-image.jpg gambar merek.
+
+9. POSTER KEGIATAN DAN NAMA ANGKATAN
+- Poster kegiatan di beranda hanya menampilkan kegiatan yang punya poster. Buka admin Kalender, tambah/edit kegiatan, lalu "Pilih gambar"
+  (PNG/JPG/WebP). Gambar otomatis diperkecil (maks. 1280 px, sekitar 100-200 KB) dan disimpan di dalam events.js. Kegiatan tanpa poster tetap
+  ada di kalender, tetapi tidak muncul di papan poster. Hapus poster kegiatan yang sudah lewat agar events.js tetap ringan.
+- Buku alumni tampil sebagai sampul buku; klik "Buka Buku Alumni" untuk melihat daftarnya. Di admin Alumni, bagian "Nama angkatan" memberi nama
+  tiap angkatan. Bila dikosongkan, angkanya ditulis dengan huruf (12 menjadi "Dua Belas"). Unduh alumni-data.js lalu unggah ke GitHub.
+- Menu Buku alumni dan Asisten mati dari awal; nyalakan di Pengaturan Situs > Menu.

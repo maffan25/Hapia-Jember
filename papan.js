@@ -1,5 +1,6 @@
-/* papan.js: papan acara gaya papan iklan. Membaca agenda dari events.js (window.EVENTS),
-   jadi tidak perlu data tambahan. Seksi disembunyikan bila tidak ada agenda mendatang. */
+/* papan.js: papan poster kegiatan. Membaca agenda dari events.js (window.EVENTS).
+   Yang ditampilkan hanya kegiatan yang punya poster/flyer hasil unggahan admin (kolom "poster").
+   Seksi disembunyikan bila tidak ada poster untuk kegiatan mendatang. */
 (function () {
   "use strict";
   var sec = document.getElementById("papan"), board = document.getElementById("pbd");
@@ -16,7 +17,9 @@
 
   var today = new Date(); today.setHours(0, 0, 0, 0);
 
-  var items = (window.EVENTS || []).filter(function (e) { return e && e.date; }).map(function (e) {
+  function okImg(u) { return typeof u === "string" && /^(data:image\/(png|jpe?g|webp|gif);base64,|https?:\/\/|[\w./-]+\.(png|jpe?g|webp|gif)(\?.*)?$)/i.test(u); }
+
+  var items = (window.EVENTS || []).filter(function (e) { return e && e.date && okImg(e.poster); }).map(function (e) {
     var s = pd(e.date), en = pd(e.end || e.date);
     return { e: e, s: s, en: en };
   }).filter(function (x) {
@@ -36,13 +39,20 @@
     var meta = '<dl class="pst-meta">' +
       '<div><dt>Waktu</dt><dd>' + esc(e.time || "Akan diumumkan") + '</dd></div>' +
       '<div><dt>Tempat</dt><dd>' + esc(e.place || "Akan diumumkan") + '</dd></div></dl>';
-    return '<article class="pst' + (live ? " live" : "") + (i === 0 ? " on" : "") + '" data-i="' + i + '" role="group" aria-roledescription="slide" aria-label="' + (i + 1) + ' dari ' + items.length + '">' +
-      '<div class="pst-date" aria-hidden="true"><b>' + range + '</b><span>' + esc(mon) + '</span><small>' + DAY[s.getDay()] + '</small></div>' +
+    return '<article class="pst pst-img' + (live ? " live" : "") + (i === 0 ? " on" : "") + '" data-i="' + i + '" role="group" aria-roledescription="slide" aria-label="' + (i + 1) + ' dari ' + items.length + '">' +
+      '<figure class="pst-fly">' +
+        '<button type="button" class="pst-zoom" data-zoom="' + i + '" aria-label="Perbesar poster ' + esc(e.title) + '">' +
+          '<img src="' + esc(e.poster) + '" alt="Poster kegiatan: ' + esc(e.title) + '" decoding="async"' + (i === 0 ? "" : ' loading="lazy"') + '>' +
+          '<span class="pst-lens" aria-hidden="true"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5M11 8v6M8 11h6"/></svg></span>' +
+        '</button>' +
+        '<span class="pst-chip' + (live ? " live" : "") + '">' + when + '</span>' +
+      '</figure>' +
       '<div class="pst-body">' +
+        '<div class="pst-when" aria-hidden="true"><b>' + range + '</b><span>' + esc(mon) + '</span><small>' + DAY[s.getDay()] + '</small></div>' +
         (e.cat ? '<span class="pst-cat">' + esc(e.cat) + '</span>' : '') +
         '<h3>' + esc(e.title) + '</h3>' + meta +
         (e.desc ? '<p class="pst-desc">' + esc(e.desc) + '</p>' : '') +
-        '<div class="pst-foot"><span class="pst-count">' + when + '</span><a class="pst-go" href="#kalender">Lihat di kalender</a></div>' +
+        '<div class="pst-foot"><a class="pst-go" href="#kalender">Lihat di kalender</a></div>' +
       '</div></article>';
   }
 
@@ -76,23 +86,53 @@
   /* Satu acara selesai dipamerkan saat animasi batang kemajuan berakhir; bila kursor di atas, animasinya ikut berhenti */
   bar.addEventListener("animationend", function () { show(cur + 1); });
 
+  /* Poster diperbesar: lapisan layar penuh, Esc atau ketuk di mana saja untuk menutup */
+  var lb = null, lbFrom = null;
+  function closeZoom() {
+    if (!lb) return;
+    document.removeEventListener("keydown", lbKey, true);
+    lb.classList.remove("on");
+    var el = lb; lb = null; board.classList.remove("hold");
+    document.documentElement.classList.remove("fly-lock");
+    setTimeout(function () { el.remove(); }, reduce ? 0 : 220);
+    if (lbFrom && lbFrom.focus) { try { lbFrom.focus({ preventScroll: true }); } catch (x) {} }
+  }
+  function lbKey(e) { if (e.key === "Escape") { e.preventDefault(); e.stopPropagation(); closeZoom(); } else if (e.key === "Tab") { e.preventDefault(); } }
+  function openZoom(i, from) {
+    if (lb) return;
+    var x = items[i]; if (!x) return;
+    lbFrom = from; board.classList.add("hold");
+    lb = document.createElement("div");
+    lb.className = "fly-lb"; lb.setAttribute("role", "dialog"); lb.setAttribute("aria-modal", "true"); lb.setAttribute("aria-label", "Poster " + x.e.title);
+    lb.innerHTML = '<button type="button" class="fly-x" aria-label="Tutup poster">&times;</button><img src="' + esc(x.e.poster) + '" alt="Poster kegiatan: ' + esc(x.e.title) + '"><p class="fly-cap">' + esc(x.e.title) + '</p>';
+    lb.addEventListener("click", closeZoom);
+    document.body.appendChild(lb);
+    document.documentElement.classList.add("fly-lock");
+    document.addEventListener("keydown", lbKey, true);
+    void lb.offsetWidth; lb.classList.add("on");
+    try { lb.querySelector(".fly-x").focus({ preventScroll: true }); } catch (x2) {}
+  }
+
   board.addEventListener("click", function (e) {
+    var z = e.target.closest("[data-zoom]");
+    if (z) { if (!swiped) openZoom(+z.getAttribute("data-zoom"), z); return; }
     var a = e.target.closest("[data-d]"), d = e.target.closest("[data-k]");
     if (a) show(cur + (+a.getAttribute("data-d")));
     else if (d) show(+d.getAttribute("data-k"));
   });
 
   /* Geser (sentuh) atau panah keyboard */
-  var sx = null;
+  var sx = null, swiped = false;
   board.addEventListener("pointerdown", function (e) {
-    if (e.target.closest("button,a")) return;
+    if (e.target.closest(".pbd-ctrl,a")) return;
     sx = e.clientX;
   }, { passive: true });
   board.addEventListener("pointerup", function (e) {
     if (sx === null) return;
     var dx = e.clientX - sx; sx = null;
-    if (Math.abs(dx) > 44) show(cur + (dx < 0 ? 1 : -1));
+    if (Math.abs(dx) > 44) { swiped = true; setTimeout(function () { swiped = false; }, 350); show(cur + (dx < 0 ? 1 : -1)); }
   }, { passive: true });
+  board.addEventListener("pointercancel", function () { sx = null; }, { passive: true });
   board.addEventListener("keydown", function (e) {
     if (e.key === "ArrowRight") { show(cur + 1); e.preventDefault(); }
     else if (e.key === "ArrowLeft") { show(cur - 1); e.preventDefault(); }
@@ -107,7 +147,7 @@
 
   board.setAttribute("tabindex", "0");
   board.setAttribute("aria-roledescription", "carousel");
-  board.setAttribute("aria-label", "Agenda kegiatan mendatang");
+  board.setAttribute("aria-label", "Poster kegiatan mendatang");
 
   if (!reduce && !N_ONE) board.classList.add("run");
 })();
