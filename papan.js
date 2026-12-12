@@ -29,31 +29,16 @@
   if (!items.length) { sec.hidden = true; return; }
   sec.hidden = false;
 
+  /* Hanya flyer hasil unggahan: tanpa judul, tanggal, atau deskripsi di papan. Keterangan lengkap tetap ada di kalender. */
   function slide(x, i) {
-    var e = x.e, s = x.s, en = x.en;
-    var live = s <= today && en >= today;
-    var df = Math.round((s - today) / 864e5);
-    var when = live ? "Sedang berlangsung" : df === 0 ? "Hari ini" : df === 1 ? "Besok" : df + " hari lagi";
-    var range = en > s ? s.getDate() + "–" + en.getDate() : String(s.getDate());
-    var mon = MON[s.getMonth()] + " " + s.getFullYear();
-    var meta = '<dl class="pst-meta">' +
-      '<div><dt>Waktu</dt><dd>' + esc(e.time || "Akan diumumkan") + '</dd></div>' +
-      '<div><dt>Tempat</dt><dd>' + esc(e.place || "Akan diumumkan") + '</dd></div></dl>';
-    return '<article class="pst pst-img' + (live ? " live" : "") + (i === 0 ? " on" : "") + '" data-i="' + i + '" role="group" aria-roledescription="slide" aria-label="' + (i + 1) + ' dari ' + items.length + '">' +
+    var e = x.e;
+    return '<article class="pst pst-img' + (i === 0 ? ' on' : '') + '" data-i="' + i + '" role="group" aria-roledescription="slide" aria-label="' + (i + 1) + ' dari ' + items.length + ': ' + esc(e.title) + '">' +
       '<figure class="pst-fly">' +
         '<button type="button" class="pst-zoom" data-zoom="' + i + '" aria-label="Perbesar poster ' + esc(e.title) + '">' +
           '<img src="' + esc(e.poster) + '" alt="Poster kegiatan: ' + esc(e.title) + '" decoding="async"' + (i === 0 ? "" : ' loading="lazy"') + '>' +
           '<span class="pst-lens" aria-hidden="true"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5M11 8v6M8 11h6"/></svg></span>' +
         '</button>' +
-        '<span class="pst-chip' + (live ? " live" : "") + '">' + when + '</span>' +
-      '</figure>' +
-      '<div class="pst-body">' +
-        '<div class="pst-when" aria-hidden="true"><b>' + range + '</b><span>' + esc(mon) + '</span><small>' + DAY[s.getDay()] + '</small></div>' +
-        (e.cat ? '<span class="pst-cat">' + esc(e.cat) + '</span>' : '') +
-        '<h3>' + esc(e.title) + '</h3>' + meta +
-        (e.desc ? '<p class="pst-desc">' + esc(e.desc) + '</p>' : '') +
-        '<div class="pst-foot"><a class="pst-go" href="#kalender">Lihat di kalender</a></div>' +
-      '</div></article>';
+      '</figure></article>';
   }
 
   var dots = items.map(function (_, i) {
@@ -104,7 +89,7 @@
     lbFrom = from; board.classList.add("hold");
     lb = document.createElement("div");
     lb.className = "fly-lb"; lb.setAttribute("role", "dialog"); lb.setAttribute("aria-modal", "true"); lb.setAttribute("aria-label", "Poster " + x.e.title);
-    lb.innerHTML = '<button type="button" class="fly-x" aria-label="Tutup poster">&times;</button><img src="' + esc(x.e.poster) + '" alt="Poster kegiatan: ' + esc(x.e.title) + '"><p class="fly-cap">' + esc(x.e.title) + '</p>';
+    lb.innerHTML = '<button type="button" class="fly-x" aria-label="Tutup poster">&times;</button><img src="' + esc(x.e.poster) + '" alt="Poster kegiatan: ' + esc(x.e.title) + '">';
     lb.addEventListener("click", closeZoom);
     document.body.appendChild(lb);
     document.documentElement.classList.add("fly-lock");
