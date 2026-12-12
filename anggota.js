@@ -1,8 +1,9 @@
 /* anggota.js: data pengurus HAPIA (nama, foto, identitas).
-   Jangan diedit manual. Gunakan admin-anggota.html, lalu unduh file ini dan unggah ke GitHub. */
+   Jangan diedit manual. Gunakan admin-anggota.html, lalu unduh file ini dan unggah ke GitHub.
+   Terakhir dibuat: 12/12/2026, 23.42.26 */
 window.ANGGOTA = {
  "pimpinan": [
-  {"jabatan":"Ketua Umum","nama":"Affan"},
+  {"foto":"foto/affan-1md52ob.jpg","prodi":"Hukum Keluarga Islam","angkatan":"Semester 5","asal":"Banyuwangi","instagram":"maffan25","jabatan":"Ketua Umum","nama":"Affan"},
   {"jabatan":"Wakil Ketua Umum","nama":"Muhammad Rabah Al Badruni"},
   {"jabatan":"Sekretaris","nama":"Dafa Islami"},
   {"jabatan":"Bendahara","nama":"Zaky Mirza"}
