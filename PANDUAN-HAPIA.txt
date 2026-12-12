@@ -11,20 +11,22 @@ yang membuka situs melihat isi yang sama.
 - Settings > Pages > Source: Deploy from branch, branch main, folder /root. Simpan.
 - Situs tayang di https://NAMAAKUN.github.io/NAMAREPO/
 
-3. HALAMAN ADMIN (buka admin.html)
-admin-situs.html      Pengaturan Situs: nama, logo, teks beranda, profil/visi/misi, program, kontak,
-                      sosmed, footer, dan MENU yang ditampilkan.  -> unduh situs-data.js
-admin-anggota.html    Pimpinan inti, kelompok (bebas namanya: Divisi, Bidang, dst), unit, anggota.
-                                                                    -> unduh anggota.js
-admin-kalender.html   Agenda kegiatan                               -> unduh events.js
-admin-alumni.html     Buku alumni: nama, telepon, angkatan       -> unduh alumni-data.js
-admin-pengumuman.html Teks berjalan "Info terbaru"                  -> unduh pengumuman.js
-admin-sop.html        Dokumen SOP                                   -> unduh sop-data.js
-admin-panduan.html    Buku panduan (PDF)                            -> unduh panduan-data.js
-admin-corner.html     Corner: event, absensi, soal                  -> unduh corner-data.js
-admin-asta.html       Pengaturan asisten AI                         -> unduh asta-data.js
-admin-rapot.html      Rapot kinerja bulanan
-
+3. PUSAT ADMIN (buka admin.html)
+Semua admin kini ada dalam SATU halaman. Pilih bagian di menu samping (di HP: tombol garis tiga), lalu atur lewat tampilan web.
+Isian yang sedang dikerjakan tidak hilang saat berpindah bagian. Titik emas di menu = ada draf tersimpan di perangkat itu.
+Tiap bagian menghasilkan satu file untuk diunggah ke GitHub (timpa file lama):
+  Pengaturan Situs      nama, logo, beranda, visi/misi, program, kontak, sosmed, footer, MENU     -> situs-data.js
+  Pengurus dan Anggota  pimpinan inti, kelompok, unit, anggota                                   -> anggota.js
+  Kalender Kegiatan     agenda                                                                   -> events.js
+  Buku Alumni           nama, telepon, angkatan                                                  -> alumni-data.js
+  Pengumuman            teks berjalan "Info terbaru"                                             -> pengumuman.js
+  Corner                event, absensi, soal, PIN                                                -> corner-data.js
+  Pusat SOP             dokumen SOP                                                              -> sop-data.js
+  Buku Panduan          isi PDF panduan untuk AI                                                 -> panduan-data.js
+  Asisten AI            acuan, aturan, jawaban bawaan                                            -> asta-data.js
+  Rapot Kinerja         periode, barcode, nilai, grafik                                          (Google Apps Script)
+  Koneksi dan Keamanan  alamat Apps Script, alamat barcode, kata sandi mode uji Rapot            -> aspirasi-config.js, corner-config.js, rapot-config.js
+Halaman admin-*.html masih bisa dibuka sendiri, tetapi cara yang disarankan adalah lewat admin.html.
 Tombol "Pratinjau" di Pengaturan Situs membuka beranda dengan draf yang belum diterbitkan.
 PERHATIAN: halaman admin tidak memakai kata sandi. Hanya bagikan alamatnya kepada pengelola, atau
 hapus file admin*.html dari repositori bila tidak diperlukan.
@@ -41,14 +43,15 @@ Logo diganti di Pengaturan Situs > Identitas (otomatis diperkecil).
 6. LAYANAN OPSIONAL (Google Apps Script)
 Aspirasi, Corner, dan Rapot memerlukan Apps Script agar data tersimpan di Google Sheet milikmu.
 Template ada di apps-script-*.gs.txt; langkahnya di PANDUAN-CORNER.txt dan PANDUAN-RAPOT.txt.
-Tempel alamat /exec ke aspirasi-config.js, corner-config.js, rapot-config.js. Sebelum diisi, form
+Tempel alamat /exec di admin > Koneksi dan Keamanan (tidak perlu menyunting kode), lalu unduh dan unggah file config-nya. Sebelum diisi, form
 kirim tidak aktif dan situs tetap berjalan.
 
 7. KODE BAWAAN YANG PERLU DIGANTI
-- PIN Corner awal: 135790 (ganti lewat admin-corner).
-- Kata sandi mode uji Rapot: hapia2026 (ganti lewat admin-rapot / rapot-config.js).
+- PIN Corner awal: 135790 (ganti di admin > Corner).
+- Kata sandi mode uji Rapot: hapia2026 (ganti di admin > Koneksi dan Keamanan).
 
 8. BERKAS PENTING
+admin.html + admin-embed.js + admin-*.html  Pusat Admin dan isinya (jangan dihapus bila admin dipakai).
 fx.css fx.js papan.js alumni.js stars.js tampilan latar, cincin logo, papan acara, dan buku alumni (jangan dihapus).
 index.html halaman utama | situs.js pengaturan pusat | *-data.js, anggota.js, events.js,
 pengumuman.js data yang diunggah ulang | logo.* favicon.png og-image.jpg gambar merek.
