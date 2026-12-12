@@ -25,5 +25,5 @@ window.SITUS_DATA = {
     ]
   },
   "pengurus": { "judul": "Kepengurusan", "intro": "Pimpinan inti dan ketua tiap departemen HAPIA Jember." },
-  "modul": { "sop": true }
+  "modul": { "sop": true, "panduan": true }
 };

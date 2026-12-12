@@ -143,6 +143,8 @@ function showHome(){if(!app.hidden)resetState();if(!pdapp.hidden)resetPd();home.
 /* ---- Buku panduan ---- */
 const PDIR="panduan/";/* folder PDF buku panduan. Nama file: lihat daftar di bawah */
 const BOOKS=BAG.map(b=>({n:b.n,f:b.slug,g:b.g,u:PDIR+b.slug+".pdf"}));
+/* Buku panduan umum (tidak terikat satu jabatan atau departemen) */
+[["prokeran","Prokeran (Program Kerja)"]].forEach(x=>BOOKS.push({n:x[1],f:x[0],g:"Panduan umum",u:PDIR+x[0]+".pdf"}));
 const pdapp=$("pd-app"),pdout=$("pd-out"),pst={q:"",sel:null,av:{},checked:false};
 const bparts=b=>{const i=b.n.indexOf(" ");const f=i>0?b.n.slice(0,i):"";return f&&b.g&&f.toLowerCase()===String(b.g).toLowerCase()?[b.g,b.n.slice(i+1)]:[b.g,b.n];};
 function pdChips(){
