@@ -24,5 +24,6 @@ window.SITUS_DATA = {
       "Meningkatkan kontribusi alumni terhadap almamater dan masyarakat."
     ]
   },
-  "pengurus": { "judul": "Kepengurusan", "intro": "Pimpinan inti dan ketua tiap departemen HAPIA Jember." }
+  "pengurus": { "judul": "Kepengurusan", "intro": "Pimpinan inti dan ketua tiap departemen HAPIA Jember." },
+  "modul": { "sop": true }
 };

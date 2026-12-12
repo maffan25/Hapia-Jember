@@ -27,11 +27,12 @@ const ROLES=BAG.map(b=>{
   const keys=[b.n];
   if(b.kepala)keys.push(b.kepala+" "+b.n.replace(/^(\S+)\s+/,""),b.kepala);
   const nm=b.n.replace(/^[^\s]+\s+/,"");
-  if(nm&&nm!==b.n&&nm.length>3)keys.push(nm);
+  if(!b.pimpinan&&nm&&nm!==b.n&&nm.length>3)keys.push(nm);
   const par=/\(([^)]+)\)/.exec(b.n);if(par)keys.push(par[1]);
   return {k:b.slug,l:b.n,g:b.g,keys:keys.map(x=>x.toLowerCase()).filter(x=>x.length>2),pimpinan:!!b.pimpinan};
 });
-const hit=(r,t)=>{t=String(t||"").toLowerCase();return r.keys.some(k=>t.indexOf(k)>=0);};
+/* "Ketua Umum" tidak boleh cocok dengan "Wakil Ketua Umum" */
+const hit=(r,t)=>{t=String(t||"").toLowerCase();return r.keys.some(k=>{let i=t.indexOf(k);while(i>=0){if(t.slice(Math.max(0,i-6),i)!=="wakil ")return true;i=t.indexOf(k,i+1);}return false;});};
 function walk(s){let o=[];(s.s||[]).forEach(c=>{o.push(c.t);(c.c||[]).forEach(b=>{if(b.p)o.push(b.p);if(b.note)o.push(b.note);if(b.flow)o.push(b.flow);if(b.ul)o=o.concat(b.ul);if(b.tb){o.push((b.tb.h||[]).join(" "));(b.tb.r||[]).forEach(r=>o.push(r.join(" ")));}});});return o.join(" ");}
 DATA.forEach(s=>{
   s.o=s.o||"";s.r=s.r==null?"00":s.r;s.st=s.st||"";s.s=s.s||[];
