@@ -1,13 +1,13 @@
 /* situs-data.js: pengaturan situs HAPIA (nama, logo, teks beranda, visi misi, program, kontak, menu).
    Jangan diedit manual. Gunakan admin-situs.html, lalu unduh file ini dan unggah ke GitHub.
-   Terakhir dibuat: 12/12/2026, 23.52.17 */
+   Terakhir dibuat: 13/12/2026, 14.04.28 */
 window.SITUS_DATA = {
  "lengkap": "HAPIA Jember",
  "sub": "Alumni Pesantren Islam Al-Irsyad Tengaran di Jember",
  "deskripsi": "Situs resmi HAPIA Jember: visi, misi, kepengurusan, dan agenda alumni Pesantren Islam Al-Irsyad Tengaran di Jember.",
  "hero": {
   "tag": "Selamat datang di HAPIA Jember",
-  "judul": "Alumni yang solid, berdaya, dan mandiri.",
+  "judul": "Ahlan!! Keke bkher?",
   "lead": "Wadah ukhuwah, pengembangan diri, dan kolaborasi alumni Pesantren Islam Al-Irsyad Tengaran di Jember.",
   "kartuJudul": "HAPIA",
   "kartuSub": "HAPIA Jember"
